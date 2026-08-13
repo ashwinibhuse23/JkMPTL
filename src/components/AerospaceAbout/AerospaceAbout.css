@@ -1,0 +1,124 @@
+/* ================================================================
+   AEROSPACE ABOUT SECTION — AerospaceAbout.css
+   ================================================================ */
+
+.aero-about-section {
+    padding: 40px 0;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* ── Container ── */
+.aero-about-section .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ── Row ── */
+.aero-about-section .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.aero-about-section .col-lg-6 {
+    width: 50%;
+    padding: 0 15px;
+}
+
+/* ── Pill Badge ── */
+.aero-about-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 7px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b192c;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.aero-about-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #e81c3d;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ── Heading ── */
+.aero-about-content .section-title h2 {
+   cursor: default;
+    font-size: 32px;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    color: #000000;
+    line-height: 1.3;
+    margin: 0 0 10px;
+}
+
+.aero-about-content .section-title h2::after {
+    display: none !important;
+}
+
+/* ── Paragraph ── */
+.aero-about-content .section-title p {
+        font-size: clamp(15px, 2vw, 19px);
+    font-weight: 400;
+    line-height: 1.65em;
+    font-family: var(--secondary-font);
+    color: #000000;
+    margin: 0;
+}
+
+/* ── Right Image ── */
+.aero-about-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 20px;
+    margin-top: 18px;
+}
+
+.aero-about-image-wrap .aero-img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+    .aero-about-section {
+        padding: 60px 0;
+    }
+
+    .aero-about-section .row {
+        flex-direction: column;
+    }
+
+    .aero-about-section .col-lg-6 {
+        width: 100%;
+        padding: 0 12px;
+    }
+
+    .aero-about-image-wrap {
+        padding-left: 0;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 575px) {
+    .aero-about-section {
+        padding: 50px 0;
+    }
+}

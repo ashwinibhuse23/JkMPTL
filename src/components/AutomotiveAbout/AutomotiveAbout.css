@@ -1,0 +1,166 @@
+/* ================================================================
+   AUTOMOTIVE ABOUT SECTION — Exact Match Design
+   ================================================================ */
+
+.our-industries {
+    padding: 75px 0;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* ── Container ── */
+.our-industries .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ── Row ── */
+.our-industries .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.our-industries .col-lg-6 {
+    width: 50%;
+    padding: 0 15px;
+}
+
+/* ── Pill Badge ── */
+.our-industries-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500 !important;
+    color: #1e293b;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.our-industries-badge-dot {
+    width: 7px;
+    height: 7px;
+    background: #e81c3d;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ── Heading ── */
+.our-industries-content .section-title h2 {
+   cursor: default;
+    font-size: 32px;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+   
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    color: #000000;
+    line-height: 1.3;
+    margin: 0 0 20px;
+    
+}
+
+/* Remove any pseudo elements like underline bars */
+.our-industries-content .section-title h2::after {
+    display: none !important;
+}
+
+/* ── Paragraphs ── */
+.our-industries-content .section-title p {
+    font-size: clamp(15px, 2vw, 20px);
+    font-weight: 400;
+    line-height: 1.5em;
+    font-family: var(--secondary-font);
+    margin-bottom: 16px;
+}
+
+.our-industries-content .section-title p:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Right Image ── */
+.our-industries-image-wrap {
+    padding-left: 24px;
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.our-industries-image-wrap .aib-img {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    /* No border-radius or box-shadow so transparent PNG renders cleanly */
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+    .our-industries {
+        padding: 70px 0;
+    }
+
+    .our-industries .row {
+        flex-direction: column;
+    }
+
+    .our-industries .col-lg-6 {
+        width: 100%;
+        padding: 0 12px;
+    }
+
+    .our-industries-image-wrap {
+        padding-left: 0;
+        margin-top: 48px;
+    }
+}
+
+@media (max-width: 575px) {
+    .our-industries {
+        padding: 50px 0;
+    }
+}
+
+/* ─── Scroll Reveal Entrance Animations ─── */
+.aib-left-reveal {
+    opacity: 0;
+    transform: translateX(-40px);
+    filter: blur(8px);
+    transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                transform 1.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                filter 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform, filter;
+}
+
+.aib-visible .aib-left-reveal {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0px);
+}
+
+.aib-right-reveal {
+    opacity: 0;
+    transform: translateX(40px) scale(0.96);
+    filter: blur(8px);
+    transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, 
+                transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, 
+                filter 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    will-change: opacity, transform, filter;
+}
+
+.aib-visible .aib-right-reveal {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0px);
+}

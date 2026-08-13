@@ -1,0 +1,443 @@
+/* ================================================================
+   LIFE AT JK MAINI EVENTS SECTION — LifeEventsSection.css
+   ================================================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.life-events-section {
+    padding: 85px 0 100px;
+    background-color: #ffffff;
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    scroll-behavior: smooth;
+}
+
+.les-container {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Section Header ── */
+.les-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 40px;
+}
+
+.les-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 7px 20px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b192c;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.les-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #e81c3d;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.les-title {
+       cursor: default;
+    font-size: 32px;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    color: #000000;
+    line-height: 1.3;
+    margin: 0 0 20px;
+}
+
+.les-subtitle {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ── Category Filter Tabs Bar (Ultra Modern Glassmorphism Design) ── */
+.les-tabs-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 55px;
+    padding: 0 10px;
+}
+
+.les-tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(248, 250, 252, 0.95);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    padding: 8px 10px;
+    border-radius: 60px;
+    overflow-x: auto;
+    max-width: 100%;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    scrollbar-width: none; /* Firefox */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.les-tabs-bar::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.les-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    outline: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.les-tab-icon {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.les-tab-text {
+    letter-spacing: -0.01em;
+}
+
+.les-tab-btn:hover {
+    color: #0f172a;
+    background: rgba(232, 28, 61, 0.08);
+    border-color: rgba(232, 28, 61, 0.18);
+    transform: translateY(-2px);
+}
+
+.les-tab-btn:hover .les-tab-icon {
+    transform: scale(1.18);
+    color: #e81c3d;
+}
+
+.les-tab-btn.active {
+    background: linear-gradient(135deg, #e81c3d 0%, #d0102f 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(232, 28, 61, 0.35);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.les-tab-btn.active .les-tab-icon {
+    transform: scale(1.15);
+    color: #ffffff;
+}
+
+/* ── 2-Column Category Grid Layout (Matching Design Screenshot) ── */
+.les-events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 32px;
+}
+
+.les-category-block {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Category Title Banner Bar (Ultra Modern Aesthetic) */
+.les-category-banner {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.les-category-banner:hover {
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+.les-banner-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.les-accent-line {
+    width: 5px;
+    height: 26px;
+    background: linear-gradient(180deg, #e81c3d 0%, #ff4d6d 100%);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(232, 28, 61, 0.4);
+    flex-shrink: 0;
+}
+
+.les-banner-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(232, 28, 61, 0.08);
+    color: #e81c3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.les-category-banner:hover .les-banner-icon {
+    background: #e81c3d;
+    color: #ffffff;
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.les-category-title {
+    font-family: var(--font-heading);
+    font-size: clamp(15px, 1.8vw, 20px);
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.01em;
+    padding-left: 10px;
+}
+
+.les-category-badge {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    color: #e81c3d;
+    background: rgba(232, 28, 61, 0.08);
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(232, 28, 61, 0.18);
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 6px rgba(232, 28, 61, 0.05);
+}
+
+/* 3-Column Photo Grid per Category */
+.les-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.les-photo-card {
+    position: relative;
+    height: 175px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f1f5f9;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.les-photo-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.les-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.les-photo-card:hover .les-photo-img {
+    transform: scale(1.08);
+}
+
+.les-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.35s ease;
+}
+
+.les-photo-card:hover .les-photo-overlay {
+    opacity: 1;
+}
+
+.les-expand-icon {
+    font-size: 26px;
+    color: #ffffff;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+
+/* ── Lightbox Modal ── */
+.les-lightbox-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.les-lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.les-lightbox-img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.les-lightbox-close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.les-lightbox-close:hover {
+    background: #e81c3d;
+}
+
+.les-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.les-lightbox-nav:hover {
+    background: #e81c3d;
+}
+
+.les-lightbox-nav.prev {
+    left: -60px;
+}
+
+.les-lightbox-nav.next {
+    right: -60px;
+}
+
+.les-lightbox-caption {
+    margin-top: 14px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.les-lightbox-caption h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.les-lightbox-caption p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1199px) {
+    .les-events-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}
+
+@media (max-width: 767px) {
+    .les-photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .les-photo-card {
+        height: 150px;
+    }
+    .les-lightbox-nav.prev {
+        left: 10px;
+    }
+    .les-lightbox-nav.next {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .les-photo-grid {
+        grid-template-columns: 1fr;
+    }
+    .les-photo-card {
+        height: 200px;
+    }
+}

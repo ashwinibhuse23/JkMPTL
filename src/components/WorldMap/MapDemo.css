@@ -1,0 +1,181 @@
+/* ================================================================
+   MAP DEMO SECTION — Scroll-Triggered Enter Animations
+   ================================================================ */
+
+.demo-section {
+  background-color: #ffffff;
+  padding: 40px 0 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* ----------------------------------------------------------------
+   PRE-ANIMATION STATE  (hidden until section enters viewport)
+   ---------------------------------------------------------------- */
+
+/* Tag pill: fades in + slides up */
+.demo-tag.map-reveal-tag {
+  opacity: 0;
+  transform: translateY(22px) scale(0.92);
+  transition:
+    opacity  0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.05s;
+}
+
+/* Heading: fades in + slides up */
+.demo-title.map-reveal-title {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity  0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.2s;
+}
+
+/* Map body: fades in + slides up + tiny scale */
+.map-reveal-body {
+  opacity: 0;
+  transform: translateY(44px) scale(0.98);
+  transition:
+    opacity  0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.38s;
+}
+
+/* ----------------------------------------------------------------
+   TRIGGERED STATE — added by IntersectionObserver
+   ---------------------------------------------------------------- */
+.map-animate-in .map-reveal-tag,
+.map-animate-in .map-reveal-title,
+.map-animate-in .map-reveal-body {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ----------------------------------------------------------------
+   HEADER
+   ---------------------------------------------------------------- */
+.demo-header {
+  text-align: center;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.demo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+ 
+  color: #1e293b;
+  padding: 5px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.demo-tag::before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  background-color: #E81C3D;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(232, 28, 61, 0.6);
+  animation: mapTagDotPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes mapTagDotPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(232, 28, 61, 0.5); transform: scale(1); }
+  50%       { box-shadow: 0 0 14px rgba(232, 28, 61, 0.85); transform: scale(1.2); }
+}
+
+.demo-title {
+  font-size: 32px;
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin-bottom: 0;
+  letter-spacing: -0.01em;
+}
+
+.demo-title-accent {
+  color: #E81C3D;
+}
+
+.demo-subtitle {
+  max-width: 640px;
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .demo-section {
+    padding: 30px 0;
+  }
+  .demo-title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+  .demo-section {
+    padding: 24px 0;
+  }
+  .demo-wrapper {
+    padding: 10px 16px;
+  }
+  .demo-header {
+    margin-bottom: 20px;
+  }
+  .demo-title {
+    font-size: 22px;
+  }
+  .demo-tag {
+    padding: 6px 20px;
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .demo-section {
+    padding: 20px 0;
+  }
+  .demo-wrapper {
+    padding: 10px 12px;
+  }
+  .demo-header {
+    margin-bottom: 16px;
+  }
+  .demo-title {
+    font-size: 18px;
+  }
+  .demo-tag {
+    padding: 5px 16px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .demo-tag::before {
+    width: 6px;
+    height: 6px;
+  }
+}

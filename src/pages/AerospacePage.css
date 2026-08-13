@@ -1,0 +1,41 @@
+/* ============================================================
+   AEROSPACE & DEFENCE PAGE — AerospacePage.css
+   ============================================================ */
+
+.ap-page {
+    background: #ffffff;
+}
+
+/* Apply slight black overlay over hero background video */
+.ap-page .page-header-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.32) 50%, rgba(0, 0, 0, 0.52) 100%) !important;
+}
+
+/* Slightly increase letter-spacing and line-height for Aerospace hero title */
+.ap-page .page-header-title {
+    letter-spacing: 0.03em !important;
+    line-height: 1.28 !important;
+}
+
+/* Hero para */
+.ap-hero-children {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 4px;
+}
+
+.ap-hero-para {
+    font-size: 18px !important;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 780px;
+    margin: 0;
+    font-weight: 400;
+}
+
+@media (min-width: 992px) {
+    .ap-hero-para {
+        font-size: 18px !important;
+    }
+}

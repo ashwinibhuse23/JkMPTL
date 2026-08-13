@@ -1,0 +1,529 @@
+/* ================================================================
+   LIFE AT JK MAINI PAGE STYLES — LifeAtJKMainiPage.css
+   ================================================================ */
+
+.life-at-jk-page {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+.ljk-custom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ── Hero Subtitle ── */
+.ljk-hero-children {
+    max-width: 800px;
+    margin-top: 15px;
+}
+
+.ljk-hero-subtitle {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 400;
+    color: #e2e8f0;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* ── Badge Tag ── */
+.ljk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 7px 20px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b192c;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.ljk-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #e81c3d;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ── Section Header Center ── */
+.ljk-header-center {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.ljk-header-center h2 {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+}
+
+.ljk-header-center p {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── 1. About Culture Section ── */
+.ljk-about-section {
+    padding: 90px 0;
+    background-color: #ffffff;
+}
+
+.ljk-about-content .section-title h2 {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+.ljk-about-content p {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: #475569;
+    line-height: 1.7;
+}
+
+.ljk-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ljk-stat-item h3 {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 800;
+    color: #e81c3d;
+    margin: 0 0 4px;
+}
+
+.ljk-stat-item p {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Right Image Wrap */
+.ljk-about-img-wrap {
+    position: relative;
+    padding-left: 20px;
+}
+
+.ljk-main-img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.ljk-img-card-floating {
+    position: absolute;
+    bottom: -24px;
+    left: 0;
+    background: #ffffff;
+    padding: 18px 24px;
+    border-radius: 14px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #f1f5f9;
+}
+
+.ljk-floating-icon {
+    font-size: 32px;
+    color: #e81c3d;
+    flex-shrink: 0;
+}
+
+.ljk-img-card-floating h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2px;
+}
+
+.ljk-img-card-floating p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* ── 2. Cultural Pillars Section ── */
+.ljk-pillars-section {
+    padding: 90px 0;
+    background-color: #f8fafc;
+}
+
+.ljk-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.ljk-pillar-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 35px 28px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    transition: all 0.35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.ljk-pillar-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(232, 28, 61, 0.12);
+    border-color: rgba(232, 28, 61, 0.2);
+}
+
+.ljk-pillar-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(232, 28, 61, 0.08);
+    color: #e81c3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 22px;
+    transition: all 0.35s ease;
+}
+
+.ljk-pillar-card:hover .ljk-pillar-icon {
+    background: #e81c3d;
+    color: #ffffff;
+}
+
+.ljk-pillar-card h3 {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px;
+}
+
+.ljk-pillar-card p {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── 3. Moments & Gallery Section ── */
+.ljk-gallery-section {
+    padding: 90px 0;
+    background-color: #ffffff;
+}
+
+.ljk-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.ljk-gallery-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.ljk-gallery-img-box {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+}
+
+.ljk-gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ljk-gallery-card:hover .ljk-gallery-img {
+    transform: scale(1.08);
+}
+
+.ljk-gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.ljk-gallery-cat {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e81c3d;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+}
+
+.ljk-gallery-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* ── 4. Perks & Benefits Section ── */
+.ljk-benefits-section {
+    padding: 90px 0;
+    background-color: #f8fafc;
+}
+
+.ljk-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.ljk-benefit-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    gap: 20px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    transition: all 0.35s ease;
+}
+
+.ljk-benefit-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    border-color: #e2e8f0;
+}
+
+.ljk-benefit-icon {
+    font-size: 26px;
+    color: #e81c3d;
+    background: rgba(232, 28, 61, 0.08);
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ljk-benefit-info h3 {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+}
+
+.ljk-benefit-info p {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── 5. Employee Voices / Testimonials ── */
+.ljk-voices-section {
+    padding: 90px 0;
+    background-color: #ffffff;
+}
+
+.ljk-voices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.ljk-voice-card {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    transition: all 0.35s ease;
+}
+
+.ljk-voice-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+    border-color: rgba(232, 28, 61, 0.3);
+}
+
+.ljk-voice-quote {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: 15px;
+    font-style: italic;
+    color: #334155;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.ljk-voice-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ljk-voice-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e81c3d;
+}
+
+.ljk-voice-author h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px;
+}
+
+.ljk-voice-author p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 2px;
+}
+
+.ljk-voice-exp {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e81c3d;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── 6. CTA Section ── */
+.ljk-cta-section {
+    padding: 70px 0 90px;
+    background-color: #ffffff;
+}
+
+.ljk-cta-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.ljk-cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(232, 28, 61, 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ljk-cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.ljk-cta-content h2 {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+}
+
+.ljk-cta-content p {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1199px) {
+    .ljk-pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ljk-gallery-grid,
+    .ljk-benefits-grid,
+    .ljk-voices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 991px) {
+    .ljk-about-img-wrap {
+        padding-left: 0;
+        margin-top: 40px;
+    }
+    .ljk-about-section,
+    .ljk-pillars-section,
+    .ljk-gallery-section,
+    .ljk-benefits-section,
+    .ljk-voices-section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .ljk-pillars-grid,
+    .ljk-gallery-grid,
+    .ljk-benefits-grid,
+    .ljk-voices-grid {
+        grid-template-columns: 1fr;
+    }
+    .ljk-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .ljk-cta-box {
+        padding: 40px 20px;
+    }
+}

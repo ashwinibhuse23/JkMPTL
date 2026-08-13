@@ -1,0 +1,167 @@
+/* ================================================================
+   LIFE AT JK MAINI CTA SECTION — LifeCtaSection.css
+   ================================================================ */
+
+.life-cta-section {
+    padding: 30px 0 100px;
+    background-color: #fafbfc;
+    position: relative;
+}
+
+.lcs-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Card Container ── */
+.lcs-card {
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 28px;
+    padding: 65px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.lcs-card:hover {
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
+    transform: translateY(-4px);
+}
+
+/* Background Ambient Glow */
+.lcs-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(232, 28, 61, 0.06) 0%, rgba(255, 159, 67, 0.04) 50%, transparent 70%);
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+/* ── Subtitle Badge ── */
+.lcs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #e81c3d;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+    background: rgba(232, 28, 61, 0.07);
+    padding: 6px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(232, 28, 61, 0.15);
+}
+
+.lcs-badge-icon {
+    font-size: 14px;
+    color: #e81c3d;
+}
+
+/* ── Main Headline ── */
+.lcs-headline {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(26px, 3.2vw, 42px);
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 14px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+}
+
+.lcs-highlight {
+    color: #e81c3d;
+}
+
+.lcs-description {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: #64748b;
+    margin: 0 0 32px;
+    max-width: 620px;
+    line-height: 1.6;
+}
+
+/* ── CTA Button ── */
+.lcs-btn-wrap {
+    position: relative;
+    z-index: 2;
+}
+
+.lcs-apply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #ff9f43 0%, #e81c3d 60%, #b80d28 100%);
+    color: #ffffff;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 42px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(232, 28, 61, 0.35);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.lcs-apply-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ffaf40 0%, #ff2a4b 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    border-radius: 50px;
+}
+
+.lcs-apply-btn span,
+.lcs-apply-btn .lcs-btn-arrow {
+    position: relative;
+    z-index: 1;
+}
+
+.lcs-btn-arrow {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.lcs-apply-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 16px 36px rgba(232, 28, 61, 0.45);
+    color: #ffffff;
+}
+
+.lcs-apply-btn:hover::before {
+    opacity: 1;
+}
+
+.lcs-apply-btn:hover .lcs-btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+    .lcs-card {
+        padding: 45px 20px;
+        border-radius: 20px;
+    }
+    .lcs-apply-btn {
+        padding: 12px 32px;
+        font-size: 15px;
+    }
+}

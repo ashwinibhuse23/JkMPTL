@@ -1,0 +1,234 @@
+/* ============================================================
+   BUTTON ONE — Fully Responsive
+   ============================================================ */
+
+.custom-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  align-self: flex-start;
+  padding: 10px 24px; /* default */
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: var(--primary-font, 'Inter', sans-serif);
+  isolation: isolate;
+  background: transparent;
+  white-space: nowrap;
+  max-width: 100%;
+  box-shadow:
+    0 10px 20px -5px rgba(232, 28, 61, 0.4),
+    0 4px 8px -2px rgba(232, 28, 61, 0.2);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+/* Button content row */
+.button-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px; /* reduced gap */
+  font-size: 16px; /* reduced font-size */
+  font-weight: 700;
+  color: #fff;
+  transition: transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-button.w-100 .button-content {
+  width: 100%;
+  justify-content: center;
+}
+.custom-button.w-100 .button-icon-container {
+  position: absolute;
+  left: 4px;
+}
+
+/* Gradient background fill */
+.button-background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #a8112d 0%, #ff4c6c 100%);
+  transition: transform 0.3s ease, filter 0.3s ease;
+  z-index: 0;
+}
+
+/* Icon container */
+.button-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; 
+  height: 34px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Icon */
+.button-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  color: #e31e24;
+}
+.button-icon.no-bg {
+  font-size: 26px; /* larger for standalone icons without the circle bg */
+}
+.custom-button.icon-left { padding: 10px 32px 10px 10px; }
+.custom-button.icon-right { padding: 10px 10px 10px 32px; }
+
+/* ── Small Size Variant ── */
+.custom-button.btn-small {
+  padding: 6px 18px;
+}
+.custom-button.btn-small.icon-right {
+  padding: 5px 6px 5px 18px;
+}
+.custom-button.btn-small.icon-left {
+  padding: 5px 18px 5px 6px;
+}
+.custom-button.btn-small .button-content {
+  font-size: 13.5px;
+  gap: 8px;
+}
+.custom-button.btn-small .button-icon-container {
+  width: 28px;
+  height: 28px;
+}
+.custom-button.btn-small .button-icon {
+  font-size: 13px;
+}
+
+.custom-button:hover {
+  box-shadow:
+    0 14px 28px -6px rgba(232, 28, 61, 0.5),
+    0 6px 12px -3px rgba(232, 28, 61, 0.3);
+  transform: translateY(-2px);
+}
+
+
+.custom-button:hover .button-icon-container {
+  transform: translateX(4px);
+}
+
+.custom-button:hover .button-background {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+/* ── Active ─────────────────────────────────────────────── */
+.custom-button:active {
+  transform: translateY(1px);
+}
+
+.custom-button:active .button-background {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+
+/* ── Focus ──────────────────────────────────────────────── */
+.custom-button:focus-visible {
+  outline: 2px solid #E81C3D;
+  outline-offset: 3px;
+}
+
+/* ── Shine sweep effect ─────────────────────────────────── */
+@keyframes shine {
+  from { transform: translateX(-100%) rotate(45deg); }
+  to   { transform: translateX(100%) rotate(45deg); }
+}
+
+.custom-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: translateX(-100%) rotate(45deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.custom-button:hover::after {
+  animation: shine 0.85s ease;
+}
+
+/* ======================================================
+   RESPONSIVE BREAKPOINTS
+   ====================================================== */
+
+/* Medium Desktop: 992–1199px */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .custom-button { padding: 10px 24px; }
+  .custom-button.icon-left { padding: 10px 32px 10px 10px; }
+  .custom-button.icon-right { padding: 10px 10px 10px 32px; }
+  .button-content { font-size: 16px; gap: 14px; }
+  .button-icon-container { width: 40px; height: 40px; }
+  .button-icon { font-size: 18px; }
+  .button-icon.no-bg { font-size: 24px; }
+}
+
+/* Tablet: 768–991px */
+@media (min-width: 768px) and (max-width: 991px) {
+  .custom-button { padding: 8px 20px; }
+  .custom-button.icon-left { padding: 8px 28px 8px 8px; }
+  .custom-button.icon-right { padding: 8px 8px 8px 28px; }
+  .button-content { font-size: 15px; gap: 12px; }
+  .button-icon-container { width: 36px; height: 36px; }
+  .button-icon { font-size: 16px; }
+  .button-icon.no-bg { font-size: 22px; }
+}
+
+/* Large Mobile: 576–767px */
+@media (min-width: 576px) and (max-width: 767px) {
+  .custom-button { padding: 8px 20px; }
+  .custom-button.icon-left { padding: 8px 28px 8px 8px; }
+  .custom-button.icon-right { padding: 8px 8px 8px 28px; }
+  .button-content { font-size: 14px; gap: 10px; }
+  .button-icon-container { width: 36px; height: 36px; }
+  .button-icon { font-size: 16px; }
+  .button-icon.no-bg { font-size: 20px; }
+}
+
+/* Small Mobile: ≤ 575px */
+@media (max-width: 575px) {
+  .custom-button { padding: 8px 20px; border-radius: 50px; }
+  .custom-button.icon-left { padding: 8px 24px 8px 8px; }
+  .custom-button.icon-right { padding: 8px 8px 8px 24px; }
+  .button-content {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .button-icon-container {
+    width: 32px;
+    height: 32px;
+  }
+  .button-icon {
+    font-size: 14px;
+  }
+  .button-icon.no-bg { font-size: 18px; }
+}
+
+/* Extra Small: ≤ 400px */
+@media (max-width: 400px) {
+  .custom-button { padding: 6px 16px; }
+  .custom-button.icon-left { padding: 6px 20px 6px 6px; }
+  .custom-button.icon-right { padding: 6px 6px 6px 20px; }
+  .button-content { font-size: 12px; gap: 8px; }
+  .button-icon-container { width: 28px; height: 28px; }
+  .button-icon { font-size: 12px; }
+  .button-icon.no-bg { font-size: 16px; }
+}

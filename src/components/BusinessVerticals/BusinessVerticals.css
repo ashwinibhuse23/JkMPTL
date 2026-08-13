@@ -1,0 +1,321 @@
+/* ================================================================
+   BUSINESS VERTICALS — 1:1 Replica of Modern 2-Card Banner Design
+   ================================================================ */
+
+.bv-section {
+    position: relative;
+    background: #ffffff;
+    padding: 65px 0 70px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.bv-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ─── Header ─── */
+.bv-header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+/* Pill Tag */
+.bv-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.bv-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e11d48;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Main Headline */
+.bv-main-headline {
+    cursor: none;
+    font-size: 30px;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+.bv-headline-red {
+    color: #b91c1c;
+    font-weight: 800;
+}
+
+@media (min-width: 1200px) {
+    .bv-main-headline {
+        font-size: 26px;
+    }
+}
+
+/* ─── 2-Card Layout ─── */
+.bv-cards-wrapper {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* Base Card Style */
+.bv-card {
+    position: relative;
+    flex: 1;
+    height: 410px;
+    border-radius: 26px;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    will-change: transform, box-shadow;
+}
+
+/* Left Card (Red Accent / Rich Dark Theme) */
+.bv-card-red {
+    background: linear-gradient(135deg, #0c101a 0%, #080b12 50%, #040508 100%);
+}
+
+/* Right Card (Blue Accent / Rich Dark Theme) */
+.bv-card-blue {
+    background: linear-gradient(135deg, #0c101a 0%, #080b12 50%, #040508 100%);
+}
+
+/* Card Inner Content */
+.bv-card-content {
+    position: relative;
+    z-index: 3;
+    padding: 32px 32px;
+    width: 55%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Logo Area */
+.bv-card-logo {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+}
+
+.bv-card-logo img {
+    max-height: 80px;
+    max-width: 290px;
+    object-fit: contain;
+    object-position: left;
+    display: block;
+}
+
+.bv-card-logo-tools img {
+    max-height: 105px;
+    max-width: 360px;
+    transform: translateY(-8px);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Content Body */
+.bv-card-body {
+    margin: 16px 0 auto;
+}
+
+.bv-card-blue .bv-card-body {
+    margin: 4px 0 auto;
+    transform: translateY(-8px);
+}
+
+/* Accent Line (Removed) */
+.bv-accent-line {
+    display: none;
+}
+
+/* Card Title */
+.bv-card-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.22;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+/* Card Subtitle */
+.bv-card-subtitle {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: #e81c3d;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+}
+
+.bv-subtitle-blue {
+    color: #38bdf8;
+}
+
+/* Card Description */
+.bv-card-desc {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Buttons */
+.bv-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    width: fit-content;
+}
+
+.bv-btn-red {
+    color: #e81c3d;
+}
+
+.bv-btn-blue {
+    color: #0d1527;
+}
+
+.bv-btn-arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.bv-card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.bv-card-btn:hover .bv-btn-arrow {
+    transform: translateX(4px);
+}
+
+/* Background Image Wrapper (Spans Full Card) */
+.bv-card-bg-image-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bv-card-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    mix-blend-mode: multiply;
+}
+
+/* Seamless Gradient Overlays for perfect readability & full-card blending */
+.bv-card-overlay-red {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0c101a 0%, rgba(12, 16, 26, 0.92) 36%, rgba(12, 16, 26, 0.45) 65%, rgba(12, 16, 26, 0.2) 95%);
+}
+
+.bv-card-overlay-blue {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0c101a 0%, rgba(12, 16, 26, 0.92) 36%, rgba(12, 16, 26, 0.45) 65%, rgba(12, 16, 26, 0.2) 95%);
+}
+
+
+
+/* ─── Responsive Styles ─── */
+@media (max-width: 1200px) {
+    .bv-card {
+        height: 420px;
+    }
+
+    .bv-card-content {
+        width: 60%;
+        padding: 30px 28px;
+    }
+
+    .bv-card-title {
+        font-size: 22px;
+    }
+
+    .bv-card-desc {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 991px) {
+    .bv-cards-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .bv-card {
+        width: 100%;
+        height: 380px;
+    }
+}
+
+@media (max-width: 575px) {
+    .bv-section {
+        padding: 55px 0 65px;
+    }
+
+    .bv-main-headline {
+        font-size: 18px;
+    }
+
+    .bv-card {
+        height: auto;
+        min-height: 420px;
+        flex-direction: column;
+    }
+
+    .bv-card-content {
+        width: 100%;
+        padding: 30px 24px;
+    }
+
+    .bv-card-bg-image-wrapper {
+        width: 100%;
+        height: 200px;
+        position: relative;
+    }
+}

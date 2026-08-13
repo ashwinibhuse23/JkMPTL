@@ -1,0 +1,54 @@
+/* ============================================================
+   TOOLS & HARDWARE PAGE — ToolsAndHardwarePage.css
+   ============================================================ */
+
+.thp-tools-page {
+    background: #ffffff;
+}
+
+/* Shift hero content block down from top */
+.thp-tools-page .page-header-box {
+    margin-top: 35px;
+}
+
+/* Slightly larger subheading in hero */
+.thp-tools-page .page-header-desc {
+    font-size: 20px !important;
+    font-weight: 500;
+}
+
+@media (min-width: 992px) {
+    .thp-tools-page .page-header-desc {
+        font-size: 24px !important;
+    }
+}
+
+/* Hero children: paragraph + button */
+.thp-hero-children {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: -10px;
+}
+
+.thp-hero-para {
+    font-size: 18px !important;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 780px;
+    margin-top: 10px !important;
+    margin-bottom: 0;
+    font-weight: 400;
+}
+
+@media (min-width: 992px) {
+    .thp-hero-para {
+        font-size: 18px !important;
+    }
+}
+
+/* Shift Visit Site button down from paragraph */
+.thp-hero-children a,
+.thp-hero-children .btn-one {
+    margin-top: 14px;
+}

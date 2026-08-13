@@ -1,0 +1,542 @@
+/* ================================================================
+   OUR PLANTS SHOWCASE — Modern Aesthetic Design & Hover Effects
+   ================================================================ */
+
+.our-plants-section {
+    position: relative;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 45px 0 50px;
+    overflow: hidden;
+}
+
+.our-plants-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+
+.our-plants-header {
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tag pill — glass & border glow */
+.our-plants-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50px;
+    padding: 5px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: all 0.35s ease;
+}
+
+.our-plants-tag:hover {
+    border-color: rgba(232, 28, 61, 0.3);
+    box-shadow: 0 6px 20px rgba(232, 28, 61, 0.12);
+    transform: translateY(-2px);
+}
+
+.plants-tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e81c3d;
+    box-shadow: 0 0 10px rgba(232, 28, 61, 0.6);
+    animation: plantDotPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes plantDotPulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(232, 28, 61, 0.5); transform: scale(1); }
+    50%       { box-shadow: 0 0 14px rgba(232, 28, 61, 0.85); transform: scale(1.2); }
+}
+
+.plants-tag-text {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* Main heading */
+.our-plants-main-title {
+    font-size: 30px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #000000;
+    margin: 0;
+    cursor: default;
+    text-align: center;
+}
+
+/* ================================================================
+   CATEGORY TABS
+   ================================================================ */
+
+.our-plants-tabs-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.our-plants-tabs {
+    display: inline-flex;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 5px;
+    border-radius: 50px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.plants-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.tab-icon {
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.plants-tab-btn:hover:not(.active) {
+    color: #0f172a;
+    background: rgba(232, 28, 61, 0.06);
+    transform: translateY(-2px);
+}
+
+.plants-tab-btn:hover:not(.active) .tab-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.plants-tab-btn.active {
+    background: #e81c3d;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(232, 28, 61, 0.35);
+}
+
+/* ================================================================
+   SHOWCASE CARD (Main Image + Thumbnails + Dots)
+   ================================================================ */
+
+.plants-showcase-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ── Main Image Container ── */
+.plants-main-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f1f5f9;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
+    cursor: pointer;
+    transition: box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plants-main-img-wrap:hover {
+    box-shadow: 0 18px 48px rgba(232, 28, 61, 0.16), 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.plants-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+    animation: imgSmoothFade 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes imgSmoothFade {
+    from { opacity: 0.3; transform: scale(1.02); }
+    to   { opacity: 1;   transform: scale(1); }
+}
+
+.plants-main-img-wrap:hover .plants-main-img {
+    transform: scale(1.035);
+    filter: brightness(1.02);
+}
+
+/* ── Shimmer Sweep Effect on Main Image Hover ── */
+.plant-shimmer-sweep {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 45%,
+        rgba(255, 255, 255, 0.7) 55%,
+        transparent 100%
+    );
+    transform: skewX(-18deg);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.plants-main-img-wrap:hover .plant-shimmer-sweep {
+    animation: plantShimmerSweep 0.65s ease forwards;
+}
+
+@keyframes plantShimmerSweep {
+    0%   { left: -75%; opacity: 1; }
+    100% { left: 130%;  opacity: 0; }
+}
+
+/* ── Zoom Hint Badge ── */
+.plant-zoom-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.zoom-badge-icon {
+    font-size: 14px;
+    color: #e81c3d;
+}
+
+.plants-main-img-wrap:hover .plant-zoom-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Floating Arrow Controls (Overlay) ── */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    z-index: 10;
+}
+
+.slider-arrow-left {
+    left: 18px;
+}
+
+.slider-arrow-right {
+    right: 18px;
+}
+
+.slider-arrow:hover {
+    background: #e81c3d;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(232, 28, 61, 0.45);
+    transform: translateY(-50%) scale(1.14);
+}
+
+.slider-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* ================================================================
+   THUMBNAIL STRIP
+   ================================================================ */
+
+.plants-thumbs-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    width: 100%;
+}
+
+.plants-thumb {
+    position: relative;
+    width: 100%;
+    height: 125px;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    background: #f1f5f9;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.plants-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease, filter 0.45s ease;
+    display: block;
+}
+
+.plants-thumb:not(.active) img {
+    filter: grayscale(15%) opacity(0.9);
+}
+
+.plants-thumb:hover img {
+    transform: scale(1.09);
+    filter: grayscale(0%) opacity(1);
+}
+
+.plants-thumb:hover:not(.active) {
+    border-color: rgba(232, 28, 61, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(232, 28, 61, 0.18);
+}
+
+.plants-thumb.active {
+    border-color: #e81c3d;
+    box-shadow: 0 8px 24px rgba(232, 28, 61, 0.32);
+    transform: translateY(-3px);
+}
+
+/* Thumbnail shimmer shine on hover */
+.thumb-shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.plants-thumb:hover .thumb-shimmer {
+    animation: thumbShimmer 0.5s ease forwards;
+}
+
+@keyframes thumbShimmer {
+    0% { left: -100%; }
+    100% { left: 150%; }
+}
+
+/* ================================================================
+   PAGINATION DOTS
+   ================================================================ */
+
+.plants-dots-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.plants-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.35s ease;
+}
+
+.plants-dot:hover:not(.active) {
+    background: #94a3b8;
+    transform: scale(1.2);
+}
+
+.plants-dot.active {
+    width: 28px;
+    border-radius: 50px;
+    background: #e81c3d;
+}
+
+/* ================================================================
+   LIGHTBOX MODAL
+   ================================================================ */
+
+.plants-lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.plants-lightbox-content {
+    position: relative;
+    max-width: 1200px;
+    max-height: 85vh;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.plants-lightbox-content img {
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    display: block;
+}
+
+.lightbox-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.lightbox-close-btn:hover {
+    background: #e81c3d;
+    transform: rotate(90deg);
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 1024px) {
+    .our-plants-container {
+        max-width: 100%;
+    }
+    .plants-main-img-wrap {
+        height: 400px;
+    }
+    .plants-thumb {
+        height: 96px;
+    }
+}
+
+@media (max-width: 768px) {
+    .our-plants-section {
+        padding: 45px 0 55px;
+    }
+    .our-plants-container {
+        padding: 0 16px;
+    }
+    .our-plants-main-title {
+        font-size: 24px;
+    }
+    .plants-main-img-wrap {
+        height: 300px;
+        border-radius: 16px;
+    }
+    .plants-thumbs-row {
+        gap: 10px;
+    }
+    .plants-thumb {
+        height: 70px;
+        border-radius: 10px;
+    }
+    .slider-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+    .slider-arrow-left { left: 12px; }
+    .slider-arrow-right { right: 12px; }
+}
+
+@media (max-width: 520px) {
+    .our-plants-main-title {
+        font-size: 20px;
+    }
+    .plants-main-img-wrap {
+        height: 230px;
+    }
+    .plants-thumbs-row {
+        gap: 6px;
+    }
+    .plants-thumb {
+        height: 54px;
+        border-radius: 8px;
+        border-width: 2px;
+    }
+    .plants-tab-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}

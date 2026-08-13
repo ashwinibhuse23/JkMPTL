@@ -1,0 +1,161 @@
+/* ── Poppins — Self-hosted from /fonts ─────────────────── */
+@font-face {
+	font-family: 'Poppins';
+	src: url('/fonts/Poppins-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Poppins';
+	src: url('/fonts/Poppins-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Poppins';
+	src: url('/fonts/Poppins-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Poppins';
+	src: url('/fonts/Poppins-Black.ttf') format('truetype');
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ── Gilroy — Self-hosted from /fonts ──────────────────── */
+@font-face {
+	font-family: 'Gilroy';
+	src: url('/fonts/Gilroy-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Gilroy';
+	src: url('/fonts/Gilroy-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Gilroy';
+	src: url('/fonts/Gilroy-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Gilroy';
+	src: url('/fonts/Gilroy-Heavy.ttf') format('truetype');
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ── Global Typography & Font System ────────────────────── */
+:root {
+	--font-heading: 'Poppins', sans-serif;
+	--font-body: 'Gilroy', sans-serif;
+  --primary-color: #18191A;
+	--secondary-color: #FFFFFF;
+	--bg-color: #F6F5ED;
+	--text-color: #727272;
+	--accent-color: #763235;
+	--accent-secondary-color: #f9a612;
+	--white-color: #FFFFFF;
+	--divider-color: #18191A1A;
+	--dark-divider-color: #FFFFFF1A;
+	--error-color: rgb(230, 87, 87);
+}
+
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: var(--font-heading);
+	font-weight: 400;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+p, span, li, a, div {
+	font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+}
+
+button, input, textarea, select {
+	font-family: inherit;
+}
+
+/* ── Standardized Pill Badge Tag System ───────────────────── */
+.section-sub-title,
+.aero-portfolio-badge,
+.aero-about-badge,
+.aero-numbers-badge,
+.our-industries-badge,
+.tools-portfolio-badge,
+.tools-about-badge,
+.bv-pill-badge {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	border: 1px solid #e2e8f0 !important;
+
+	border-radius: 50px !important;
+	padding: 7px 20px !important;
+	font-family: var(--font-heading, 'Poppins', sans-serif) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #0b192c !important;
+	margin-bottom: 20px !important;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+	line-height: 1 !important;
+	text-transform: none !important;
+}
+
+/* Auto-generate red dot for .section-sub-title if no child dot element exists */
+.section-sub-title::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	background: #e81c3d;
+	border-radius: 50%;
+	flex-shrink: 0;
+	display: inline-block;
+}
+
+.aero-portfolio-badge-dot,
+.aero-about-badge-dot,
+.aero-numbers-badge-dot,
+.our-industries-badge-dot,
+.tools-portfolio-badge-dot,
+.tools-about-badge-dot,
+.bv-badge-dot {
+	width: 8px !important;
+	height: 8px !important;
+	background: #e81c3d !important;
+	border-radius: 50% !important;
+	flex-shrink: 0 !important;
+	display: inline-block !important;
+}
