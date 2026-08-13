@@ -163,17 +163,32 @@ const LifeEventsSection = () => {
                 }
             );
 
-            // 2. Title reveal with blur dissolve
-            gsap.fromTo(titleRef.current,
-                { autoAlpha: 0, y: 45, filter: 'blur(10px)' },
+            // 1. Pill Badge reveal
+            gsap.fromTo(badgeRef.current,
+                { autoAlpha: 0, y: 20 },
                 {
-                    autoAlpha: 1, y: 0, filter: 'blur(0px)',
-                    duration: 2.0,
-                    ease: 'power3.out',
-                    delay: 0.25,
+                    autoAlpha: 1, y: 0,
+                    duration: 0.7,
+                    ease: 'power2.out',
                     scrollTrigger: {
                         trigger: sectionRef.current,
-                        start: 'top 82%',
+                        start: 'top 85%',
+                        once: true,
+                    }
+                }
+            );
+
+            // 2. Title reveal
+            gsap.fromTo(titleRef.current,
+                { autoAlpha: 0, y: 20 },
+                {
+                    autoAlpha: 1, y: 0,
+                    duration: 0.7,
+                    ease: 'power2.out',
+                    delay: 0.1,
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: 'top 85%',
                         once: true,
                     }
                 }
@@ -181,32 +196,32 @@ const LifeEventsSection = () => {
 
             // 3. Tabs Bar reveal
             gsap.fromTo(tabsRef.current,
-                { autoAlpha: 0, y: 45, filter: 'blur(10px)' },
+                { autoAlpha: 0, y: 20 },
                 {
-                    autoAlpha: 1, y: 0, filter: 'blur(0px)',
-                    duration: 2.0,
-                    ease: 'power3.out',
-                    delay: 0.45,
+                    autoAlpha: 1, y: 0,
+                    duration: 0.7,
+                    ease: 'power2.out',
+                    delay: 0.2,
                     scrollTrigger: {
                         trigger: sectionRef.current,
-                        start: 'top 82%',
+                        start: 'top 85%',
                         once: true,
                     }
                 }
             );
 
-            // 4. Staggered Category Blocks reveal
+            // 4. Category Blocks reveal without any blur
             gsap.fromTo(blocksRef.current,
-                { autoAlpha: 0, y: 55, scale: 0.94, filter: 'blur(10px)' },
+                { autoAlpha: 0, y: 25 },
                 {
-                    autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)',
-                    duration: 2.0,
-                    stagger: 0.2,
-                    ease: 'power3.out',
-                    delay: 0.6,
+                    autoAlpha: 1, y: 0,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power2.out',
+                    delay: 0.25,
                     scrollTrigger: {
                         trigger: sectionRef.current,
-                        start: 'top 82%',
+                        start: 'top 85%',
                         once: true,
                     }
                 }
@@ -232,24 +247,42 @@ const LifeEventsSection = () => {
         ? eventsData 
         : eventsData.filter(event => event.id === selectedCategory);
 
-    const handleTabClick = (catId) => {
+    const handleTabClick = (catId, e) => {
         setSelectedCategory(catId);
+
+        // Scroll tab button smoothly into view horizontally
+        if (e && e.currentTarget) {
+            e.currentTarget.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'center'
+            });
+        }
+
         if (catId === 'all') {
             const sectionHeader = sectionRef.current?.querySelector('.les-header');
             if (sectionHeader) {
-                const yOffset = -120;
-                const y = sectionHeader.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                window.scrollTo({ top: y, behavior: 'smooth' });
+                const navHeight = 90;
+                const elementPosition = sectionHeader.getBoundingClientRect().top + window.pageYOffset;
+                const offsetPosition = elementPosition - navHeight;
+                window.scrollTo({
+                    top: Math.max(0, offsetPosition),
+                    behavior: 'smooth'
+                });
             }
         } else {
             setTimeout(() => {
                 const targetBlock = document.getElementById(`les-cat-${catId}`);
                 if (targetBlock) {
-                    const yOffset = -110;
-                    const y = targetBlock.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                    window.scrollTo({ top: y, behavior: 'smooth' });
+                    const navHeight = 100;
+                    const elementPosition = targetBlock.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - navHeight;
+                    window.scrollTo({
+                        top: Math.max(0, offsetPosition),
+                        behavior: 'smooth'
+                    });
                 }
-            }, 60);
+            }, 40);
         }
     };
 
@@ -294,7 +327,7 @@ const LifeEventsSection = () => {
                             <button
                                 key={cat.id}
                                 className={`les-tab-btn ${selectedCategory === cat.id ? 'active' : ''}`}
-                                onClick={() => handleTabClick(cat.id)}
+                                onClick={(e) => handleTabClick(cat.id, e)}
                             >
                                 <span className="les-tab-icon">{cat.icon}</span>
                                 <span className="les-tab-text">{cat.label}</span>
