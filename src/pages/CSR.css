@@ -1,0 +1,776 @@
+/* ================================================================
+   CORPORATE SOCIAL RESPONSIBILITY (CSR) PAGE STYLING
+   Theme: JK Maini Precision Technology Ltd.
+   Fonts: Poppins (Headings) / Gilroy (Body)
+   Colors: #e81c3d (Brand Red), #0b192c (Dark Navy), #f6f5ed (Warm Cream)
+   ================================================================ */
+
+.csr-page {
+    background-color: #ffffff;
+    color: #18191a;
+    overflow-x: hidden;
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+}
+
+/* ── Hero Overlay (ensures maximum legibility matching Awards & Sustainability) ── */
+.csr-page .page-header-overlay {
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.52) 38%, rgba(0, 0, 0, 0.22) 72%, rgba(0, 0, 0, 0.40) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, transparent 50%, rgba(0, 0, 0, 0.52) 100%) !important;
+}
+
+.csr-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* ── Standardized Pill Badge ── */
+.csr-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 7px 18px;
+    min-height: 33px;
+    box-sizing: border-box;
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13px;
+    font-weight: 500;
+    color: #0b192c;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    line-height: 1.2;
+    width: fit-content !important;
+    max-width: fit-content !important;
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+.csr-foundations-header .csr-pill-badge {
+    margin-left: auto;
+    margin-right: auto;
+    align-self: center;
+}
+
+.csr-pill-dot {
+    width: 6.5px;
+    height: 6.5px;
+    background: #e81c3d;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 5px rgba(232, 28, 61, 0.45);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   OUR FOUNDATIONS SECTION (Exact Design from Reference)
+   ═══════════════════════════════════════════════════════════════ */
+.csr-foundations-section {
+    padding: 60px 0 70px 0;
+    background-color: #f8f9fa;
+    position: relative;
+}
+
+.csr-foundations-header {
+    text-align: center;
+    max-width: 1180px;
+    margin: 0 auto 38px auto;
+}
+
+.csr-foundations-heading {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(26px, 2.7vw, 38px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: #0b192c;
+    line-height: 1.22;
+    margin-top: 10px;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* Cards Grid */
+.csr-foundations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 28px;
+    row-gap: 38px;
+}
+
+/* Single Card */
+.csr-foundation-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    position: relative;
+    padding: 38px 22px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 168px;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease;
+    cursor: pointer;
+}
+
+.csr-foundation-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 42px rgba(11, 25, 44, 0.09), 0 6px 18px rgba(232, 28, 61, 0.10);
+    border-color: rgba(232, 28, 61, 0.35);
+}
+
+/* Floating Red Icon Badge on Top Edge */
+.csr-foundation-icon-badge {
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 38px;
+    background-color: #e81c3d;
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(232, 28, 61, 0.32);
+    border: 2px solid #ffffff;
+    z-index: 2;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.35s ease,
+                box-shadow 0.4s ease;
+}
+
+.csr-foundation-card:hover .csr-foundation-icon-badge {
+    transform: translateX(-50%) scale(1.15);
+    background-color: #d11231;
+    box-shadow: 0 6px 16px rgba(232, 28, 61, 0.45);
+}
+
+/* Logo Box */
+.csr-foundation-logo-box {
+    width: 100%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.csr-foundation-logo {
+    max-height: 56px;
+    max-width: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.03));
+    transition: transform 0.3s ease;
+}
+
+.csr-foundation-logo.csr-logo-large {
+    max-height: 85px;
+    max-width: 100%;
+    transform: scale(1.9);
+}
+
+.csr-foundation-logo.csr-logo-vanaprastha {
+    max-height: 64px;
+    max-width: 90%;
+    transform: scale(1.18);
+}
+
+.csr-foundation-card:hover .csr-foundation-logo {
+    transform: scale(1.03);
+}
+
+.csr-foundation-card:hover .csr-foundation-logo.csr-logo-large {
+    transform: scale(1.98);
+}
+
+.csr-foundation-card:hover .csr-foundation-logo.csr-logo-vanaprastha {
+    transform: scale(1.23);
+}
+
+/* Foundation Name */
+.csr-foundation-name {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b192c;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    transition: color 0.35s ease;
+}
+
+.csr-foundation-card:hover .csr-foundation-name {
+    color: #e81c3d;
+}
+
+.csr-foundation-name.text-red {
+    color: #e81c3d;
+    font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN (Media Queries)
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+    .csr-foundations-grid {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 20px;
+        row-gap: 36px;
+    }
+
+    .csr-foundations-heading {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 900px) {
+    .csr-foundations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 20px;
+        row-gap: 36px;
+    }
+
+    .csr-foundations-section {
+        padding: 50px 0 60px 0;
+    }
+
+    .csr-foundations-heading {
+        font-size: 28px;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 600px) {
+    .csr-container {
+        padding: 0 20px;
+    }
+
+    .csr-foundations-section {
+        padding: 45px 0 55px 0;
+    }
+
+    .csr-foundations-header {
+        margin-bottom: 35px;
+    }
+
+    .csr-foundations-heading {
+        font-size: 22px;
+    }
+
+    .csr-foundations-grid {
+        grid-template-columns: 1fr;
+        row-gap: 36px;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    .csr-foundation-card {
+        padding: 34px 18px 20px 18px;
+        min-height: 155px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GIVING BACK TO THE SOCIETY (Split Showcase Section)
+   ═══════════════════════════════════════════════════════════════ */
+.csr-giving-back-section {
+    padding: 20px 0 95px 0;
+    background-color: #f8f4ef;
+    position: relative;
+}
+
+.csr-giving-back-section .csr-container {
+    max-width: 1170px;
+}
+
+.csr-split-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 6px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Columns */
+.csr-split-col {
+    padding: 42px 34px 36px 34px;
+    display: flex;
+    flex-direction: column;
+}
+
+.csr-col-left {
+    padding-right: 38px;
+}
+
+.csr-col-right {
+    padding-left: 54px;
+    padding-right: 24px;
+}
+
+.csr-heading-align-spacer {
+    height: 47px; /* Matches 33px badge height + 14px margin-bottom */
+}
+
+.csr-split-heading {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 26px;
+    font-weight: 600;
+    color: #0b192c;
+    line-height: 1.25;
+    margin: 8px 0 12px 0;
+    letter-spacing: -0.01em;
+    min-height: 66px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.csr-heading-accent-line {
+    width: 28px;
+    height: 3px;
+    background: #e81c3d;
+    border-radius: 2px;
+    margin-bottom: 24px;
+}
+
+/* Action Items List */
+.csr-action-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.csr-action-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 12px;
+    transition: background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.csr-action-item:last-child {
+    border-bottom: none;
+}
+
+.csr-action-num {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #cbd5e1;
+    min-width: 26px;
+    flex-shrink: 0;
+}
+
+.csr-action-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b192c;
+    flex-grow: 1;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.csr-action-icon-circle {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: #e81c3d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    box-shadow: 0 6px 20px rgba(232, 28, 61, 0.4);
+    flex-shrink: 0;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.csr-col-left .csr-action-icon-circle {
+    margin-right: 44px;
+}
+
+.csr-action-item:hover .csr-action-icon-circle {
+    transform: scale(1.08);
+    background-color: #d11231;
+    box-shadow: 0 8px 24px rgba(232, 28, 61, 0.5);
+}
+
+/* Center Divider with Balance Emblem & Moving Orbital Circle */
+.csr-split-divider {
+    width: 1px;
+    background: #e2e8f0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.csr-center-badge-wrap {
+    position: absolute;
+    top: 55.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    z-index: 3;
+}
+
+/* Crisp Circular Backdrop to break vertical divider line */
+.csr-orbital-backdrop {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    z-index: 1;
+}
+
+/* Orbital Rings Container */
+.csr-orbital-ring-wrap {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Main Slowly Moving / Rotating SVG Circle Line */
+.csr-orbital-svg-ring {
+    width: 100%;
+    height: 100%;
+    animation: csrOrbitSpin 20s linear infinite;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+@keyframes csrOrbitSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Secondary outer subtle counter-rotating dotted ring */
+.csr-orbital-svg-counter {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    animation: csrOrbitSpinReverse 30s linear infinite;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes csrOrbitSpinReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+/* Circle Line Elements */
+.csr-orbital-track {
+    fill: none;
+    stroke: rgba(46, 125, 50, 0.16);
+    stroke-width: 1.5;
+}
+
+.csr-orbital-line-dashed {
+    fill: none;
+    stroke: url(#csrOrbitalGradient);
+    stroke-width: 2.2;
+    stroke-dasharray: 24 14 38 16;
+    stroke-linecap: round;
+}
+
+.csr-orbital-outer-dots {
+    fill: none;
+    stroke: rgba(46, 125, 50, 0.22);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 8;
+}
+
+.csr-orbital-node {
+    fill: #2e7d32;
+}
+
+.csr-orbital-node-sub {
+    fill: #4caf50;
+}
+
+/* Middle Green Circle Badge (Clean neutral shadow, no green color shade) */
+.csr-center-badge {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #338a37 0%, #1e6b23 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    position: relative;
+    z-index: 3;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    cursor: default;
+}
+
+.csr-center-badge-wrap:hover .csr-center-badge {
+    transform: scale(1.06);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12), inset 0 1px 3px rgba(255, 255, 255, 0.45);
+}
+
+.csr-center-badge-wrap:hover .csr-orbital-svg-ring {
+    animation-duration: 9s;
+}
+
+.rdw-cir-icon {
+    width: 33px;
+    height: 33px;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.csr-center-badge-wrap:hover .rdw-cir-icon {
+    transform: scale(1.06);
+}
+
+/* Bottom Strip Gradient */
+.csr-card-bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #7c1a8e 0%, #e81c3d 50%, #f97316 100%);
+}
+
+/* Responsive adjustments for split section */
+@media (max-width: 992px) {
+    .csr-split-card {
+        grid-template-columns: 1fr;
+    }
+
+    .csr-split-divider {
+        width: 100%;
+        height: 1px;
+        margin: 10px 0;
+    }
+
+    .csr-center-badge-wrap {
+        top: 50%;
+    }
+
+    .csr-badge-connector.left {
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .csr-badge-connector.right {
+        bottom: -12px;
+        top: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .csr-col-left,
+    .csr-col-right {
+        padding: 36px 28px;
+    }
+
+    .csr-heading-align-spacer {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .csr-split-heading {
+        font-size: 22px;
+    }
+
+    .csr-col-left,
+    .csr-col-right {
+        padding: 28px 18px;
+    }
+
+    .csr-action-item {
+        padding: 14px 0;
+    }
+
+    .csr-action-title {
+        font-size: 14px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CTA SECTION (Together, We Build A Better Tomorrow!)
+   ═══════════════════════════════════════════════════════════════ */
+.csr-touch-cta-section {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 34px 0 38px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Seamless Feathered Image Wrapper */
+.csr-touch-cta-img-wrap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.2) 18%, rgba(0, 0, 0, 0.75) 42%, #000000 68%, #000000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.2) 18%, rgba(0, 0, 0, 0.75) 42%, #000000 68%, #000000 100%);
+}
+
+.csr-touch-cta-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    display: block;
+}
+
+.csr-touch-cta-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.7) 20%, rgba(255, 255, 255, 0.15) 45%, transparent 70%);
+    pointer-events: none;
+}
+
+.csr-touch-cta-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+    padding-left: clamp(45px, 6.5vw, 120px);
+}
+
+.csr-touch-cta-content .csr-pill-badge {
+    border: 1px solid rgba(232, 28, 61, 0.22);
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 10px;
+}
+
+.csr-touch-cta-heading {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.015em;
+}
+
+.csr-touch-cta-desc {
+    font-family: var(--font-body, 'Gilroy', sans-serif);
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    max-width: 530px;
+}
+
+.csr-touch-cta-btn-wrap {
+    display: inline-flex;
+}
+
+.csr-touch-cta-btn-wrap button,
+.csr-touch-cta-btn-wrap a {
+    box-shadow: 0 8px 20px rgba(232, 28, 61, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.csr-touch-cta-btn-wrap button:hover,
+.csr-touch-cta-btn-wrap a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(232, 28, 61, 0.4);
+}
+
+@media (max-width: 1100px) {
+    .csr-touch-cta-img-wrap {
+        width: 52%;
+    }
+
+    .csr-touch-cta-heading {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 900px) {
+    .csr-touch-cta-content {
+        padding-left: 0;
+        max-width: 100%;
+    }
+
+    .csr-touch-cta-img-wrap {
+        width: 100%;
+        opacity: 0.22;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .csr-touch-cta-img-overlay {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+    }
+
+    .csr-touch-cta-section {
+        padding: 30px 0;
+        min-height: auto;
+    }
+
+    .csr-touch-cta-heading {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .csr-touch-cta-heading {
+        font-size: 22px;
+    }
+
+    .csr-touch-cta-desc {
+        font-size: 14px;
+    }
+}

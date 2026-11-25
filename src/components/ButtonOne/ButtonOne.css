@@ -25,6 +25,12 @@
   transition: box-shadow 0.3s ease, transform 0.2s ease;
 }
 
+.custom-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* Button content row */
 .button-content {
   position: relative;
@@ -78,10 +84,35 @@
   color: #e31e24;
 }
 .button-icon.no-bg {
-  font-size: 26px; /* larger for standalone icons without the circle bg */
+  font-size: 19px;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
 }
 .custom-button.icon-left { padding: 10px 32px 10px 10px; }
 .custom-button.icon-right { padding: 10px 10px 10px 32px; }
+
+/* ── Standalone Icon Variant (no circle container) ── */
+.custom-button.no-icon-bg {
+  padding: 12px 32px;
+}
+.custom-button.no-icon-bg.icon-right {
+  padding: 12px 28px 12px 32px;
+}
+.custom-button.no-icon-bg.icon-left {
+  padding: 12px 32px 12px 28px;
+}
+.custom-button.no-icon-bg .button-content {
+  gap: 12px;
+}
+.custom-button.no-icon-bg.icon-right:hover .button-icon.no-bg {
+  transform: translateX(4px);
+}
+.custom-button.no-icon-bg.icon-left:hover .button-icon.no-bg {
+  transform: translateX(-4px);
+}
 
 /* ── Small Size Variant ── */
 .custom-button.btn-small {

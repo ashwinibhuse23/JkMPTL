@@ -1,0 +1,773 @@
+/* ═══════════════════════════════════════════════════════════════
+   Job Details & Application Page Styles
+   Matching JK Maini Precision Technology Brand Theme
+   ═══════════════════════════════════════════════════════════════ */
+
+.job-details-page-wrapper {
+    background-color: #faf9f6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #1e293b;
+    font-family: var(--font-body, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.jd-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Clean Application Page Header Bar
+   ═══════════════════════════════════════════════════════════════ */
+
+.jd-top-bar {
+    background: #ffffff;
+    border-bottom: 1px solid #e8e6de;
+    padding: 25px 0 19px;
+    margin-top: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.jd-header-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.jd-header-brand:hover {
+    opacity: 0.9;
+}
+
+.jd-logo-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.jd-top-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.jd-top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Interactive Back Button */
+.jd-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(192, 35, 58, 0.06);
+    color: #c0233a;
+    border: 1px solid rgba(192, 35, 58, 0.22);
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.22s ease;
+}
+
+.jd-back-btn:hover {
+    background: #c0233a;
+    color: #ffffff;
+    border-color: #c0233a;
+    box-shadow: 0 4px 12px rgba(192, 35, 58, 0.25);
+    transform: translateX(-2px);
+}
+
+.jd-back-icon {
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+.jd-back-btn:hover .jd-back-icon {
+    transform: translateX(-2px);
+}
+
+.jd-breadcrumb-divider {
+    width: 1px;
+    height: 18px;
+    background: #cbd5e1;
+}
+
+/* Breadcrumb nav */
+.jd-breadcrumb-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.jd-crumb-link {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.jd-crumb-link:hover {
+    color: #0b192c;
+}
+
+.jd-crumb-sep {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.jd-crumb-active {
+    color: #0b192c;
+    font-weight: 600;
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Right Quick Badges */
+.jd-top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jd-quick-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.jd-quick-badge-type {
+    background: #fef2f2;
+    color: #c0233a;
+    border-color: rgba(192, 35, 58, 0.2);
+    font-weight: 600;
+}
+
+.jd-quick-icon {
+    color: #c0233a;
+}
+
+/* ── Main Layout ── */
+.jd-main-section {
+    padding: 48px 0 80px;
+    flex: 1;
+}
+
+.jd-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 48px;
+    align-items: start;
+}
+
+/* ── Left Content Column ── */
+.jd-content-col {
+    background: #ffffff;
+    border: 1px solid #ebe9e1;
+    border-radius: 16px;
+    padding: 40px 44px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.jd-header-block {
+    margin-bottom: 24px;
+}
+
+.jd-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(192, 35, 58, 0.08);
+    color: #c0233a;
+    border: 1px solid rgba(192, 35, 58, 0.25);
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.jd-job-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 600;
+    color: #0b192c;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+}
+
+.jd-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.5px;
+    color: #475569;
+}
+
+.jd-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+}
+
+.jd-meta-item-edu {
+    max-width: 100%;
+}
+
+.jd-meta-icon {
+    color: #c0233a;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* Function & Sub-Function Block */
+.jd-function-block {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.jd-function-row {
+    font-size: 15px;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+.jd-function-name {
+    font-weight: 500;
+    color: #0b192c;
+}
+
+.jd-divider {
+    height: 1px;
+    background: #e8e6de;
+    margin: 28px 0 32px;
+}
+
+/* ── Content Sections ── */
+.jd-section {
+    margin-bottom: 34px;
+}
+
+.jd-role-subtitle {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #c0233a;
+    margin: 0 0 10px;
+}
+
+.jd-grouped-descriptions {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 10px;
+}
+
+.jd-desc-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jd-desc-heading {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #c0233a;
+    margin: 0;
+}
+
+.jd-section-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: #0b192c;
+    margin: 0 0 14px;
+    position: relative;
+    letter-spacing: -0.01em;
+}
+
+.jd-paragraph {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #334155;
+    margin: 0;
+}
+
+.jd-sub-headline {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #0b192c;
+    margin: 0 0 10px;
+}
+
+.jd-bullet-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.jd-bullet-item {
+    font-size: 14.2px;
+    line-height: 1.65;
+    color: #334155;
+}
+
+.jd-bullet-label {
+    font-weight: 600;
+    color: #0b192c;
+}
+
+.jd-sub-bullet-list {
+    margin: 8px 0 12px 0;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    list-style-type: circle;
+}
+
+.jd-sub-bullet-item {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+/* Key Interactions Subsections */
+.jd-interaction-group {
+    margin-top: 14px;
+}
+
+.jd-interaction-group:not(:last-child) {
+    margin-bottom: 16px;
+}
+
+.jd-interaction-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b192c;
+    margin: 0 0 8px;
+}
+
+/* ── Other Openings Card ── */
+.jd-other-openings {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #e8e6de;
+}
+
+.jd-other-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: #0b192c;
+    margin: 0 0 16px;
+}
+
+.jd-other-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.jd-other-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.jd-other-card:hover {
+    background: #ffffff;
+    border-color: #c0233a;
+    box-shadow: 0 4px 14px rgba(192, 35, 58, 0.08);
+    transform: translateY(-2px);
+}
+
+.jd-other-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 10px;
+}
+
+.jd-other-card-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+.jd-other-card-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0b192c;
+    margin: 0;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.jd-other-card:hover .jd-other-card-title {
+    color: #c0233a;
+}
+
+.jd-other-arrow {
+    color: #94a3b8;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.jd-other-card:hover .jd-other-arrow {
+    color: #c0233a;
+    transform: translateX(3px);
+}
+
+/* ── Right Column: Sticky Application Form ── */
+.jd-sidebar-col {
+    position: sticky;
+    top: 100px;
+}
+
+.jd-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 10px 30px rgba(11, 25, 44, 0.07);
+}
+
+.jd-form-header {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.jd-form-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: #0b192c;
+    margin: 0 0 6px;
+}
+
+.jd-form-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.jd-form-subtitle strong {
+    color: #1e293b;
+}
+
+.jd-apply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.jd-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.jd-form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.jd-required {
+    color: #e81c3d;
+}
+
+.jd-form-input,
+.jd-form-select,
+.jd-form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.jd-form-input:focus,
+.jd-form-select:focus,
+.jd-form-textarea:focus {
+    border-color: #c0233a;
+    box-shadow: 0 0 0 3px rgba(192, 35, 58, 0.12);
+}
+
+.jd-form-input::placeholder,
+.jd-form-textarea::placeholder {
+    color: #94a3b8;
+}
+
+.jd-select-wrapper {
+    position: relative;
+}
+
+.jd-form-select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+
+/* File Upload styling matching user's reference mockup */
+.jd-file-input-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.jd-file-input-box:focus-within {
+    border-color: #c0233a;
+    box-shadow: 0 0 0 3px rgba(192, 35, 58, 0.12);
+}
+
+.jd-file-hidden {
+    position: absolute;
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.jd-file-custom-btn {
+    background: #f1f5f9;
+    border-right: 1px solid #d1d5db;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 9px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+    user-select: none;
+    margin: 0;
+}
+
+.jd-file-custom-btn:hover {
+    background: #e2e8f0;
+}
+
+.jd-file-name {
+    font-size: 13px;
+    color: #64748b;
+    padding: 0 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.jd-file-hint {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.jd-form-textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Submit Button — using ButtonOne component */
+.jd-submit-btn-wrap {
+    width: 100%;
+    margin-top: 6px;
+    display: flex;
+    justify-content: center;
+}
+
+.jd-submit-button-one {
+    width: fit-content !important;
+    min-width: 180px;
+    margin: 0 auto !important;
+    justify-content: center !important;
+    padding: 13px 22px !important;
+    min-height: 46px;
+    border-radius: 9999px !important;
+}
+
+.jd-submit-button-one .button-content {
+    justify-content: center;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    gap: 8px !important;
+}
+
+.jd-submit-button-one .button-icon.no-bg {
+    font-size: 14.5px !important;
+}
+
+.jd-privacy-note {
+    font-size: 11.5px;
+    color: #94a3b8;
+    text-align: center;
+    margin: 4px 0 0;
+    line-height: 1.4;
+}
+
+/* Success state */
+.jd-form-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 8px;
+}
+
+.jd-success-icon {
+    font-size: 48px;
+    color: #10b981;
+    margin-bottom: 14px;
+}
+
+.jd-success-title {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: #0b192c;
+    margin: 0 0 10px;
+}
+
+.jd-success-desc {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+.jd-success-reset-btn {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: #0b192c;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.jd-success-reset-btn:hover {
+    background: #f8fafc;
+    border-color: #c0233a;
+    color: #c0233a;
+}
+
+/* ── Responsive Queries ── */
+@media (max-width: 1024px) {
+    .jd-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .jd-sidebar-col {
+        position: static;
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .job-details-page-wrapper header.main-header .navbar-container {
+        padding: 8px 18px !important;
+    }
+
+    .jd-top-bar {
+        margin-top: 0 !important;
+        padding: 12px 0;
+    }
+
+    .jd-top-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .jd-top-bar-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .jd-content-col {
+        padding: 28px 20px;
+    }
+
+    .jd-form-card {
+        padding: 24px 18px;
+    }
+
+    .jd-job-title {
+        font-size: 22px;
+    }
+
+    .jd-meta-row {
+        gap: 12px;
+    }
+}

@@ -73,11 +73,11 @@ export default function MapDemo() {
             Global Presence
           </div>
           <h2 className="demo-title map-reveal-title">
-            Our Presence across the Global
+            Our Presence across the Globe
           </h2>
         </div>
 
-        <div className="map-reveal-body" style={{ transform: "translateX(-30px)" }}>
+        <div className="map-reveal-body">
           <WorldMap dots={dots} lineColor="#E81C3D" />
         </div>
       </div>

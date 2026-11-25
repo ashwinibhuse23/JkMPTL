@@ -3,9 +3,10 @@
    ================================================================ */
 
 .life-testimonials-section {
-    padding: 90px 0 110px;
+    padding: 65px 0 60px;
     background-color: #fafbfc;
     position: relative;
+    scroll-margin-top: 100px;
 }
 
 .lts-container {
@@ -93,7 +94,8 @@
 .lts-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    gap: 24px;
+    padding: 0 clamp(20px, 3.5vw, 44px);
 }
 
 /* ── Testimonial Card ── */
@@ -102,7 +104,7 @@
     border: 1px solid #eef2f6;
     border-top: 4px solid #e81c3d;
     border-radius: 20px;
-    padding: 36px 32px 30px;
+    padding: 26px 24px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -120,7 +122,7 @@
 }
 
 /* Symmetrical centering for 7th card in 3-column grid */
-@media (min-width: 1200px) {
+@media (min-width: 881px) {
     .lts-card:last-child:nth-child(3n + 1) {
         grid-column: 2;
     }
@@ -128,19 +130,19 @@
 
 /* Quote Badge */
 .lts-quote-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
     background: rgba(232, 28, 61, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
     transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .lts-quote-icon {
-    font-size: 18px;
+    font-size: 16px;
     color: #e81c3d;
     transition: color 0.3s ease;
 }
@@ -157,10 +159,10 @@
 /* Quote Text */
 .lts-quote-text {
     font-family: var(--font-body, 'Gilroy', sans-serif);
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.55;
     color: #334155;
-    margin: 0 0 28px;
+    margin: 0 0 16px;
     font-weight: 500;
     flex-grow: 1;
 }
@@ -169,14 +171,14 @@
 .lts-profile {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding-top: 18px;
+    gap: 14px;
+    padding-top: 14px;
     border-top: 1px solid #f1f5f9;
 }
 
 .lts-avatar-wrap {
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
@@ -214,20 +216,20 @@
 }
 
 /* ── Responsive Breakpoints ── */
-@media (max-width: 1199px) {
+@media (max-width: 880px) {
     .lts-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        gap: 22px;
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 600px) {
     .lts-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
     }
 
     .lts-card {
-        padding: 28px 24px 24px;
+        padding: 24px 20px 20px;
     }
 }

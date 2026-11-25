@@ -1,5 +1,4 @@
 import React from 'react';
-import Navbar from '../components/Navbar/Navbar';
 import PageHeader from '../components/AboutHeader/PageHeader';
 import BusinessVerticals from '../components/BusinessVerticals/BusinessVerticals';
 import CentresOfExcellence from '../components/CentresOfExcellence/CentresOfExcellence';
@@ -9,7 +8,6 @@ import OurPlantsShowcase from '../components/OurPlantsShowcase/OurPlantsShowcase
 import SustainabilityCareer from '../components/SustainabilityCareer/SustainabilityCareer';
 import MapDemo from '../components/WorldMap/MapDemo';
 import { FiArrowRight } from 'react-icons/fi';
-import Footer from '../components/Footer/Footer';
 
 const homeSlides = [
     {
@@ -51,7 +49,6 @@ const homeSlides = [
 const HomePage = () => {
     return (
         <>
-            <Navbar />
             <PageHeader slides={homeSlides} />
 
             {/* Business Verticals Section */}
@@ -77,8 +74,6 @@ const HomePage = () => {
 
             {/* Sustainability & Career Section */}
             <SustainabilityCareer />
-
-            <Footer />
         </>
     );
 };

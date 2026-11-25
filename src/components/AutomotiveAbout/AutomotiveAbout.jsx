@@ -41,7 +41,8 @@ const AutomotiveAbout = () => {
 
                                 {/* Heading */}
                                 <h2>
-                                    PRECISION THAT DRIVES MOBILITY. LEADERSHIP THAT SHAPES INDUSTRY
+                                    PRECISION THAT DRIVES MOBILITY.<br />
+                                    LEADERSHIP THAT SHAPES INDUSTRY
                                 </h2>
 
                                 {/* Paragraphs */}

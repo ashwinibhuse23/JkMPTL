@@ -6,7 +6,7 @@
     position: relative;
     background: #ffffff;
     color: #111827;
-    padding: 65px 0 70px;
+    padding: 60px 0 25px;
     overflow: hidden;
     isolation: isolate;
 }
@@ -70,12 +70,13 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-   
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: 50px;
     padding: 5px 16px;
     margin-bottom: 12px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    box-shadow: none !important;
 }
 
 .tag-dot {
@@ -275,7 +276,7 @@
    ================================================================ */
 @media (max-width: 768px) {
     .our-clients-section {
-        padding: 36px 0 40px;
+        padding: 36px 0 18px;
     }
 
     .our-clients-heading {

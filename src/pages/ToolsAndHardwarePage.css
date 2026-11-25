@@ -52,3 +52,36 @@
 .thp-hero-children .btn-one {
     margin-top: 14px;
 }
+
+/* About section (Precision in Every Cut) left padding */
+@media (min-width: 992px) {
+    .thp-tools-page .tools-about-content {
+        padding-left: 20px;
+    }
+}
+
+/* Our Impact (tools-numbers-section) left and right padding */
+.thp-tools-page .tools-numbers-section {
+    padding-left: clamp(18px, 3.2vw, 40px);
+    padding-right: clamp(18px, 3.2vw, 40px);
+}
+
+/* Our Portfolio (tools-portfolio) left and right padding */
+.thp-tools-page .tools-portfolio {
+    padding-left: clamp(18px, 3.2vw, 40px);
+    padding-right: clamp(18px, 3.2vw, 40px);
+}
+
+.thp-tools-page .tp-header-container {
+    margin-top: -15px;
+    margin-bottom: 65px;
+}
+
+.thp-tools-page .tools-portfolio-badge {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+
+
+

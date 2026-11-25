@@ -1,38 +1,38 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
-import { HiSparkles } from 'react-icons/hi';
+import ButtonOne from '../ButtonOne/ButtonOne';
 import './LifeCtaSection.css';
 
 const LifeCtaSection = () => {
     return (
         <section className="life-cta-section">
-            <div className="container lcs-container">
-                <div className="lcs-card">
-                    {/* Background Decorative Glow */}
-                    <div className="lcs-bg-glow" />
+            {/* Background image layer with subtle blur and contrast overlay */}
+            <div className="lcs-bg-image" />
+            <div className="lcs-bg-overlay" />
 
-                    {/* Subtitle Badge Tag */}
-                    <div className="lcs-badge">
-                        <HiSparkles className="lcs-badge-icon" />
-                        <span>Be the Next Voice.</span>
-                    </div>
-
+            <div className="lcs-container">
+                <div className="lcs-content">
                     {/* Main Headline */}
                     <h2 className="lcs-headline">
-                        Inspired by their stories? <span className="lcs-highlight">Now it's your turn.</span>
+                        <span className="lcs-headline-dark">Inspired by their stories?</span>{' '}
+                        <span className="lcs-headline-turn">Now it’s your turn.</span>
                     </h2>
 
+                    {/* Subtitle */}
                     <p className="lcs-description">
                         Join our passionate team at JK Maini and shape the future of precision engineering and innovation.
                     </p>
 
                     {/* CTA Button */}
                     <div className="lcs-btn-wrap">
-                        <Link to="/career" className="lcs-apply-btn">
-                            <span>Apply Now</span>
-                            <FiArrowRight className="lcs-btn-arrow" />
-                        </Link>
+                        <ButtonOne
+                            text="Apply Now"
+                            link="/careers"
+                            icon={<FiArrowRight />}
+                            iconPosition="right"
+                            withIconBg={false}
+                            className="lcs-cta-btn"
+                        />
                     </div>
                 </div>
             </div>

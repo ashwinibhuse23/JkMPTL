@@ -18,9 +18,42 @@
     }
 }
 
-/* Shift hero header content block slightly down from top */
+/* Shift hero header content block slightly down from top and reduce side padding */
 .aip-automotive-page .page-header-box {
     margin-top: 30px;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+@media (min-width: 992px) {
+    .aip-automotive-page .page-header {
+        padding-left: clamp(24px, 3vw, 38px) !important;
+        padding-right: clamp(24px, 3vw, 38px) !important;
+    }
+
+    .aip-automotive-page .page-header-box {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .aip-automotive-page .page-header-box {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+/* Sections left and right padding */
+.aip-automotive-page .our-industries {
+    padding-left: clamp(12px, 1.8vw, 22px);
+    padding-right: clamp(12px, 1.8vw, 22px);
+}
+
+.aip-automotive-page .numbers-section,
+.aip-automotive-page .sc-header-section {
+    padding-left: clamp(18px, 3.2vw, 40px);
+    padding-right: clamp(18px, 3.2vw, 40px);
 }
 
 /* Hero children: paragraph + button */

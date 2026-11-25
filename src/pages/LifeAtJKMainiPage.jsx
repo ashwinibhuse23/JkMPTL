@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
-import Navbar from '../components/Navbar/Navbar';
+import { useLocation } from 'react-router-dom';
 import PageHeader from '../components/AboutHeader/PageHeader';
 import LifeEventsSection from '../components/LifeEventsSection/LifeEventsSection';
 import LifeTestimonialsSection from '../components/LifeTestimonialsSection/LifeTestimonialsSection';
 import LifeCtaSection from '../components/LifeCtaSection/LifeCtaSection';
-import Footer from '../components/Footer/Footer';
 import './LifeAtJKMainiPage.css';
 
 const lifeHeroSlides = [
@@ -26,14 +25,36 @@ const lifeHeroSlides = [
 ];
 
 const LifeAtJKMainiPage = () => {
+    const location = useLocation();
+
     useEffect(() => {
-        window.scrollTo(0, 0);
         document.title = "Life At JK Maini | People & Culture";
-    }, []);
+
+        if (location.hash) {
+            const targetId = location.hash.replace('#', '');
+            const scrollToTarget = () => {
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            // Immediate attempt + deferred attempts after hero carousel render
+            scrollToTarget();
+            const t1 = setTimeout(scrollToTarget, 150);
+            const t2 = setTimeout(scrollToTarget, 400);
+
+            return () => {
+                clearTimeout(t1);
+                clearTimeout(t2);
+            };
+        } else {
+            window.scrollTo(0, 0);
+        }
+    }, [location]);
 
     return (
         <div className="life-at-jk-page">
-            <Navbar />
 
             {/* ── Hero Header Carousel (Images) ── */}
             <PageHeader
@@ -50,8 +71,6 @@ const LifeAtJKMainiPage = () => {
 
             {/* ── Join Our Team CTA Section ── */}
             <LifeCtaSection />
-
-            <Footer />
         </div>
     );
 };

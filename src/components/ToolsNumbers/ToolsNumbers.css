@@ -3,7 +3,7 @@
    ================================================================ */
 
 .tools-numbers-section {
-    padding: 80px 0 90px;
+    padding: 80px clamp(18px, 3.2vw, 40px) 90px;
     background-color: #f7f7f0;
     position: relative;
     z-index: 1;
@@ -222,7 +222,7 @@
 /* ── Responsive Adjustments ── */
 @media (max-width: 575px) {
     .tools-numbers-section {
-        padding: 50px 0 60px;
+        padding: 50px 16px 60px;
     }
 
     .tools-number-box {

@@ -38,4 +38,48 @@
     .ap-hero-para {
         font-size: 18px !important;
     }
+
+    /* About section (Our Aerospace Capabilities) left padding */
+    .ap-page .aero-about-content {
+        padding-left: 20px;
+    }
 }
+
+/* Aerospace Portfolio left and right padding */
+.ap-page .aero-portfolio-section {
+    padding-left: clamp(18px, 3.2vw, 40px);
+    padding-right: clamp(18px, 3.2vw, 40px);
+}
+
+.ap-page .aero-portfolio-badge {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ap-page .aero-header-container {
+    margin-top: -15px;
+    margin-bottom: 55px;
+}
+
+/* AeroParts (One Stop Solution) left padding & vertical spacing */
+@media (min-width: 992px) {
+    .ap-page .ap-header-section .our-industries-content {
+        padding-left: 20px;
+        margin-top: -24px;
+    }
+}
+
+.ap-page .ap-header-section .section-title h2 {
+    margin-bottom: 32px;
+}
+
+.ap-page .ap-header-section {
+    padding-bottom: 65px;
+}
+
+
+
+
+
+
+

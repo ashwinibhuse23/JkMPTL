@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Link } from 'react-router-dom';
 import './SustainabilityCareer.css';
 import { FiArrowRight } from 'react-icons/fi';
 
@@ -95,9 +96,9 @@ const SustainabilityCareer = () => {
                                 <h3 className="pc-card-title">Sustainable Engineering</h3>
                                 <p className="pc-card-subtext">Cutting-edge solutions for a cleaner, better tomorrow.</p>
                             </div>
-                            <a href="/sustainability" className="pc-arrow-btn pc-red-btn" aria-label="Explore Sustainable Engineering">
+                            <Link to="/sustainability" className="pc-arrow-btn pc-red-btn" aria-label="Explore Sustainable Engineering">
                                 <FiArrowRight />
-                            </a>
+                            </Link>
                         </div>
                     </div>
 

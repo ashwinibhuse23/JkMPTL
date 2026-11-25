@@ -1,9 +1,7 @@
 import React from 'react';
-import Navbar from '../components/Navbar/Navbar';
 import PageHeader from '../components/AboutHeader/PageHeader';
 import ButtonOne from '../components/ButtonOne/ButtonOne';
 import AutomotiveAbout from '../components/AutomotiveAbout/AutomotiveAbout';
-import Footer from '../components/Footer/Footer';
 import { FiArrowRight } from 'react-icons/fi';
 import './AutomotivePage.css';
 import NumbersSection from '../components/NumbersSection/NumbersSection';
@@ -12,7 +10,6 @@ import SectorCards from '../components/SectorCards/SectorCards';
 const AutomotivePage = () => {
     return (
         <div className="aip-automotive-page">
-            <Navbar />
             <PageHeader
                 title={<>AUTOMOTIVE, INDUSTRIAL &amp; BEYOND</>}
                 desc="Precision That Drives Industries Forward"
@@ -39,7 +36,6 @@ const AutomotivePage = () => {
             <AutomotiveAbout />
             <NumbersSection />
             <SectorCards/>
-            <Footer />
         </div>
     );
 };

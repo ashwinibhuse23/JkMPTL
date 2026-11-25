@@ -2,8 +2,9 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import './ButtonOne.css'
 
-const ButtonOne = ({ text, icon, link, target, onClick, type = "button", className = "", iconPosition = "left", withIconBg = true, size = "normal" }) => {
+const ButtonOne = ({ text, icon, link, target, onClick, type = "button", className = "", iconPosition = "left", withIconBg = true, size = "normal", disabled = false }) => {
     const sizeClass = (size === "small" || size === "sm") ? "btn-small" : "";
+    const iconBgClass = withIconBg ? "has-icon-bg" : "no-icon-bg";
     const buttonContent = (
         <>
             <span className="button-background"></span>
@@ -35,20 +36,20 @@ const ButtonOne = ({ text, icon, link, target, onClick, type = "button", classNa
         const isExternal = link.startsWith('http') || link.startsWith('mailto:');
         if (isExternal) {
             return (
-                <a href={link} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} className={`custom-button icon-${iconPosition} ${sizeClass} ${className}`} onClick={onClick} style={{textDecoration: 'none', display: 'inline-flex', width: 'fit-content', alignSelf: 'flex-start'}}>
+                <a href={link} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} className={`custom-button icon-${iconPosition} ${iconBgClass} ${sizeClass} ${className}`} onClick={onClick} style={{textDecoration: 'none', display: 'inline-flex', width: 'fit-content', alignSelf: 'flex-start'}}>
                     {buttonContent}
                 </a>
             )
         }
         return (
-            <Link to={link} target={target} className={`custom-button icon-${iconPosition} ${sizeClass} ${className}`} onClick={onClick} style={{textDecoration: 'none', display: 'inline-flex', width: 'fit-content', alignSelf: 'flex-start'}}>
+            <Link to={link} target={target} className={`custom-button icon-${iconPosition} ${iconBgClass} ${sizeClass} ${className}`} onClick={onClick} style={{textDecoration: 'none', display: 'inline-flex', width: 'fit-content', alignSelf: 'flex-start'}}>
                 {buttonContent}
             </Link>
         )
     }
 
     return (
-        <button type={type} className={`custom-button icon-${iconPosition} ${sizeClass} ${className}`} onClick={onClick}>
+        <button type={type} className={`custom-button icon-${iconPosition} ${iconBgClass} ${sizeClass} ${className}`} onClick={onClick} disabled={disabled}>
             {buttonContent}
         </button>
     )

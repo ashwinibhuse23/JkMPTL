@@ -56,11 +56,11 @@ const testimonialsData = [
 
 const LifeTestimonialsSection = () => {
     return (
-        <section className="life-testimonials-section">
+        <section className="life-testimonials-section" id="employee-testimonials">
             <div className="container lts-container">
                 {/* ── Section Header ── */}
                 <div className="lts-header">
-                    <div className="lts-pill-badge">
+                    <div className="lts-pill-badge" id="voices-behind-the-vision">
                         <span className="lts-badge-dot" />
                         VOICES BEHIND THE VISION
                     </div>

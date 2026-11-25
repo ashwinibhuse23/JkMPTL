@@ -3,7 +3,7 @@
    ================================================================ */
 
 .numbers-section {
-    padding: 75px 0 65px;
+    padding: 75px clamp(18px, 3.2vw, 40px) 65px;
     background-color: #f6f6ed;
     position: relative;
     z-index: 1;
@@ -266,7 +266,7 @@
 
 @media (max-width: 575px) {
     .numbers-section {
-        padding: 55px 0 65px;
+        padding: 55px 16px 65px;
     }
     .parent {
         grid-template-columns: 1fr !important;

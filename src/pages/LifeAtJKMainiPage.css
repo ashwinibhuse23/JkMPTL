@@ -527,3 +527,60 @@
         padding: 40px 20px;
     }
 }
+
+/* Life at JK Maini section title & background */
+.life-at-jk-page .les-title {
+    font-size: clamp(28px, 3.2vw, 38px) !important;
+}
+
+.life-at-jk-page .life-events-section {
+    background-color: #f6f5ed !important;
+    padding-bottom: 70px !important;
+}
+
+.life-at-jk-page .life-testimonials-section {
+    padding-top: 65px !important;
+    padding-bottom: 60px !important;
+}
+
+.life-at-jk-page .les-tabs-wrapper {
+    margin-bottom: 44px;
+}
+
+.life-at-jk-page .les-tabs-bar {
+    padding: 10px 14px;
+}
+
+.life-at-jk-page .les-tab-btn {
+    padding: 12px 24px;
+    font-size: 14.5px;
+}
+
+.life-at-jk-page .les-tab-icon {
+    font-size: 18px;
+}
+
+.life-at-jk-page .lts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 clamp(20px, 3.5vw, 44px);
+}
+
+.life-at-jk-page .lts-card {
+    padding: 26px 24px 20px;
+}
+
+@media (max-width: 880px) {
+    .life-at-jk-page .lts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .life-at-jk-page .lts-grid {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+}

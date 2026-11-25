@@ -7,8 +7,8 @@ html {
 }
 
 .life-events-section {
-    padding: 85px 0 100px;
-    background-color: #ffffff;
+    padding: 85px 0 70px;
+    background-color: #f6f5ed;
     font-family: var(--font-body, 'Gilroy', sans-serif);
     scroll-behavior: smooth;
 }
@@ -52,14 +52,14 @@ html {
 }
 
 .les-title {
-       cursor: default;
-    font-size: 32px;
+    cursor: default;
+    font-size: clamp(28px, 3.2vw, 38px);
     font-family: var(--font-heading);
     text-transform: uppercase;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.01em;
     color: #000000;
-    line-height: 1.3;
+    line-height: 1.25;
     margin: 0 0 20px;
 }
 
@@ -74,17 +74,17 @@ html {
 .les-tabs-wrapper {
     display: flex;
     justify-content: center;
-    margin-bottom: 55px;
+    margin-bottom: 44px;
     padding: 0 10px;
 }
 
 .les-tabs-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     background: rgba(248, 250, 252, 0.95);
     border: 1px solid rgba(226, 232, 240, 0.9);
-    padding: 8px 10px;
+    padding: 10px 14px;
     border-radius: 60px;
     overflow-x: auto;
     max-width: 100%;
@@ -103,14 +103,14 @@ html {
 .les-tab-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     background: transparent;
     border: 1px solid transparent;
     outline: none;
-    padding: 10px 22px;
+    padding: 12px 24px;
     border-radius: 50px;
     font-family: var(--font-heading, 'Poppins', sans-serif);
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 600;
     color: #475569;
     white-space: nowrap;
@@ -120,7 +120,7 @@ html {
 }
 
 .les-tab-icon {
-    font-size: 16px;
+    font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: center;

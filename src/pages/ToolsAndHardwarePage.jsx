@@ -1,11 +1,9 @@
 import React, { useEffect } from 'react';
-import Navbar from '../components/Navbar/Navbar';
 import PageHeader from '../components/AboutHeader/PageHeader';
 import ButtonOne from '../components/ButtonOne/ButtonOne';
 import ToolsAbout from '../components/ToolsAbout/ToolsAbout';
 import ToolsNumbers from '../components/ToolsNumbers/ToolsNumbers';
 import SectorCards from '../components/SectorCards/SectorCards';
-import Footer from '../components/Footer/Footer';
 import { FiArrowRight } from 'react-icons/fi';
 import './ToolsAndHardwarePage.css';
 import ToolsPortfolio from '../components/ToolsPortfolio/ToolsPortfolio';
@@ -18,7 +16,6 @@ const ToolsAndHardwarePage = () => {
 
     return (
         <div className="thp-tools-page">
-            <Navbar />
 
             {/* ── Hero Header ── */}
             <PageHeader
@@ -50,8 +47,6 @@ const ToolsAndHardwarePage = () => {
             <ToolsPortfolio />
 
             <ToolsExpertise />
-
-            <Footer />
         </div>
     );
 };

@@ -27,6 +27,10 @@
     padding: 0 15px;
 }
 
+.tools-about-content {
+    padding-left: 20px;
+}
+
 /* ── Pill Badge ── */
 .tools-about-badge {
     display: inline-flex;
@@ -111,6 +115,10 @@
     .tools-about-section .col-lg-6 {
         width: 100%;
         padding: 0 12px;
+    }
+
+    .tools-about-content {
+        padding-left: 0;
     }
 
     .tools-about-image-wrap {

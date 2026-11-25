@@ -1,11 +1,9 @@
 import React, { useEffect } from 'react';
-import Navbar from '../components/Navbar/Navbar';
 import PageHeader from '../components/AboutHeader/PageHeader';
 import ButtonOne from '../components/ButtonOne/ButtonOne';
 import AerospaceAbout from '../components/AerospaceAbout/AerospaceAbout';
 import AerospaceNumbers from '../components/AerospaceNumbers/AerospaceNumbers';
 import AerospacePortfolio from '../components/AerospacePortfolio/AerospacePortfolio';
-import Footer from '../components/Footer/Footer';
 import { FiArrowRight } from 'react-icons/fi';
 import './AerospacePage.css';
 import AeroParts from '../components/AeroParts/AeroParts';
@@ -17,7 +15,6 @@ const AerospacePage = () => {
 
     return (
         <div className="ap-page">
-            <Navbar />
 
             {/* ── Hero Header ── */}
             <PageHeader
@@ -50,7 +47,7 @@ const AerospacePage = () => {
             <AeroParts />
 
            
-            <Footer />
+
         </div>
     );
 };

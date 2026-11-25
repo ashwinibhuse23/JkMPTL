@@ -145,91 +145,119 @@ const LifeEventsSection = () => {
     const titleRef = useRef(null);
     const tabsRef = useRef(null);
     const blocksRef = useRef([]);
+    const isFirstMount = useRef(true);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            // 1. Pill Badge reveal
-            gsap.fromTo(badgeRef.current,
-                { autoAlpha: 0, y: 35, scale: 0.85 },
-                {
-                    autoAlpha: 1, y: 0, scale: 1,
-                    duration: 1.8,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: 'top 82%',
-                        once: true,
+            // 1. Pill Badge reveal (slow and smooth)
+            if (badgeRef.current) {
+                gsap.fromTo(badgeRef.current,
+                    { autoAlpha: 0, y: 30, scale: 0.94 },
+                    {
+                        autoAlpha: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 1.4,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: sectionRef.current,
+                            start: 'top 82%',
+                            once: true,
+                        }
                     }
-                }
-            );
+                );
+            }
 
-            // 1. Pill Badge reveal
-            gsap.fromTo(badgeRef.current,
-                { autoAlpha: 0, y: 20 },
-                {
-                    autoAlpha: 1, y: 0,
-                    duration: 0.7,
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: 'top 85%',
-                        once: true,
+            // 2. Title reveal (slow and elegant)
+            if (titleRef.current) {
+                gsap.fromTo(titleRef.current,
+                    { autoAlpha: 0, y: 35 },
+                    {
+                        autoAlpha: 1,
+                        y: 0,
+                        duration: 1.5,
+                        delay: 0.22,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: sectionRef.current,
+                            start: 'top 82%',
+                            once: true,
+                        }
                     }
-                }
-            );
+                );
+            }
 
-            // 2. Title reveal
-            gsap.fromTo(titleRef.current,
-                { autoAlpha: 0, y: 20 },
-                {
-                    autoAlpha: 1, y: 0,
-                    duration: 0.7,
-                    ease: 'power2.out',
-                    delay: 0.1,
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: 'top 85%',
-                        once: true,
+            // 3. Tabs Bar reveal (slow and floating)
+            if (tabsRef.current) {
+                gsap.fromTo(tabsRef.current,
+                    { autoAlpha: 0, y: 30, scale: 0.98 },
+                    {
+                        autoAlpha: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 1.5,
+                        delay: 0.42,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: sectionRef.current,
+                            start: 'top 82%',
+                            once: true,
+                        }
                     }
-                }
-            );
+                );
+            }
 
-            // 3. Tabs Bar reveal
-            gsap.fromTo(tabsRef.current,
-                { autoAlpha: 0, y: 20 },
-                {
-                    autoAlpha: 1, y: 0,
-                    duration: 0.7,
-                    ease: 'power2.out',
-                    delay: 0.2,
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: 'top 85%',
-                        once: true,
-                    }
-                }
-            );
-
-            // 4. Category Blocks reveal without any blur
-            gsap.fromTo(blocksRef.current,
-                { autoAlpha: 0, y: 25 },
-                {
-                    autoAlpha: 1, y: 0,
-                    duration: 0.8,
-                    stagger: 0.1,
-                    ease: 'power2.out',
-                    delay: 0.25,
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: 'top 85%',
-                        once: true,
-                    }
-                }
-            );
+            // 4. Category Blocks reveal (slow, graceful entrance per card)
+            const validBlocks = blocksRef.current.filter(Boolean);
+            if (validBlocks.length > 0) {
+                validBlocks.forEach((block, idx) => {
+                    gsap.fromTo(block,
+                        { autoAlpha: 0, y: 45 },
+                        {
+                            autoAlpha: 1,
+                            y: 0,
+                            duration: 1.4,
+                            delay: (idx % 2) * 0.15,
+                            ease: 'power2.out',
+                            scrollTrigger: {
+                                trigger: block,
+                                start: 'top 88%',
+                                once: true,
+                            }
+                        }
+                    );
+                });
+            }
         }, sectionRef);
 
         return () => ctx.revert();
     }, []);
+
+    // Slow, smooth transition when switching celebration tabs
+    useEffect(() => {
+        if (isFirstMount.current) {
+            isFirstMount.current = false;
+            return;
+        }
+
+        const validBlocks = blocksRef.current.filter(Boolean);
+        if (validBlocks.length > 0) {
+            gsap.fromTo(validBlocks,
+                { autoAlpha: 0, y: 35 },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 1.2,
+                    stagger: 0.12,
+                    ease: 'power2.out',
+                    overwrite: 'auto',
+                    onComplete: () => {
+                        ScrollTrigger.refresh();
+                    }
+                }
+            );
+        }
+    }, [selectedCategory]);
 
     const categories = [
         { id: 'all', label: 'All Celebrations', icon: <FiGrid /> },
@@ -342,7 +370,10 @@ const LifeEventsSection = () => {
                         <div 
                             key={event.id} 
                             id={`les-cat-${event.id}`} 
-                            ref={(el) => (blocksRef.current[catIdx] = el)}
+                            ref={(el) => {
+                                if (catIdx === 0) blocksRef.current = [];
+                                if (el) blocksRef.current.push(el);
+                            }}
                             className="les-category-block"
                         >
                             {/* Category Banner Title Bar */}

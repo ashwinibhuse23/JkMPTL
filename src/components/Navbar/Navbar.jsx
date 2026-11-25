@@ -24,12 +24,12 @@ const navItems = [
         href: '#',
         children: [
             { label: 'Life at JK Maini', href: '/life-at-jk-maini' },
-            { label: 'Employee Testimonials', href: '/employee-testimonials' },
+            { label: 'Employee Testimonials', href: '/life-at-jk-maini#employee-testimonials' },
         ]
     },
     {
         label: 'Careers',
-        href: '#purpose-careers',
+        href: '/careers',
     },
     {
         label: 'Beyond Business',
@@ -44,6 +44,10 @@ const navItems = [
                 { label: 'News & Events', href: '/news-events' },
             ],
         ],
+    },
+    {
+        label: 'Contact Us',
+        href: '/contact-us',
     },
 ];
 
@@ -74,36 +78,60 @@ const Navbar = () => {
                             <div className="collapse navbar-collapse main-menu">
                                 <div className="nav-menu-wrapper">
                                     <ul className="navbar-nav mr-auto" id="menu">
-                                        {navItems.map((item, i) => (
-                                            <li
-                                                key={i}
-                                                className={`nav-item${item.children ? ' submenu' : ''}${item.isMega ? ' submenu mega-parent' : ''}${openSubmenu === i ? ' show-submenu' : ''}`}
-                                                onMouseLeave={() => setOpenSubmenu(null)}
-                                            >
-                                                <a
-                                                    className="nav-link"
-                                                    href={item.href}
-                                                    onClick={(e) => {
-                                                        if (item.href === '#') {
-                                                            e.preventDefault();
-                                                            toggleSubmenu(i);
-                                                        }
-                                                    }}
+                                        {navItems.map((item, i) => {
+                                            const isInternal = item.href && item.href.startsWith('/') && !item.children && !item.isMega;
+                                            return (
+                                                <li
+                                                    key={i}
+                                                    className={`nav-item${item.children ? ' submenu' : ''}${item.isMega ? ' submenu mega-parent' : ''}${openSubmenu === i ? ' show-submenu' : ''}`}
+                                                    onMouseLeave={() => setOpenSubmenu(null)}
                                                 >
-                                                    <span>{item.label}</span>
-                                                    {item.badge && <span className="nav-badge">{item.badge}</span>}
-                                                </a>
-                                                {item.children && (
-                                                    <ul>
-                                                        {item.children.map((child, j) => (
-                                                            <li key={j} className="nav-item">
-                                                                <a className="nav-link" href={child.href} target={child.target || '_self'} rel={child.rel || ''}>
-                                                                    {child.label}
-                                                                </a>
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                )}
+                                                    {isInternal ? (
+                                                        <Link className="nav-link" to={item.href}>
+                                                            <span>{item.label}</span>
+                                                            {item.badge && <span className="nav-badge">{item.badge}</span>}
+                                                        </Link>
+                                                    ) : (
+                                                        <a
+                                                            className="nav-link"
+                                                            href={item.href}
+                                                            onClick={(e) => {
+                                                                if (item.href === '#') {
+                                                                    e.preventDefault();
+                                                                    toggleSubmenu(i);
+                                                                }
+                                                            }}
+                                                        >
+                                                            <span>{item.label}</span>
+                                                            {item.badge && <span className="nav-badge">{item.badge}</span>}
+                                                        </a>
+                                                    )}
+                                                    {item.children && (
+                                                        <ul>
+                                                            {item.children.map((child, j) => (
+                                                                <li key={j} className="nav-item">
+                                                                    <Link 
+                                                                        className="nav-link" 
+                                                                        to={child.href}
+                                                                        onClick={() => {
+                                                                            setOpenSubmenu(null);
+                                                                            if (child.href && child.href.includes('#')) {
+                                                                                const [path, hash] = child.href.split('#');
+                                                                                if (window.location.pathname === path) {
+                                                                                    const el = document.getElementById(hash);
+                                                                                    if (el) {
+                                                                                        el.scrollIntoView({ behavior: 'smooth' });
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }}
+                                                                    >
+                                                                        {child.label}
+                                                                    </Link>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
                                                 {item.isMega && (
                                                     <div className="mega-menu">
                                                         {item.megaColumns.map((col, ci) => (
@@ -114,7 +142,13 @@ const Navbar = () => {
                                                                             <div className="mega-col-header">{link.header}</div>
                                                                         )}
                                                                         {link.label && (
-                                                                            <a href={link.href} className="mega-link">{link.label}</a>
+                                                                            link.href && link.href.startsWith('/') ? (
+                                                                                <Link to={link.href} className="mega-link" onClick={() => setOpenSubmenu(null)}>
+                                                                                    {link.label}
+                                                                                </Link>
+                                                                            ) : (
+                                                                                <a href={link.href} className="mega-link">{link.label}</a>
+                                                                            )
                                                                         )}
                                                                     </React.Fragment>
                                                                 ))}
@@ -123,12 +157,13 @@ const Navbar = () => {
                                                     </div>
                                                 )}
                                             </li>
-                                        ))}
+                                        );
+                                    })}
                                     </ul>
                                 </div>
                                 {/* Header Btn Start */}
                                 <div className="header-btn">
-                                    <ButtonOne text="Get Started" icon={<FaRegArrowAltCircleRight />} link="#" />
+                                    <ButtonOne text="Get Started" icon={<FaRegArrowAltCircleRight />} link="/contact-us" />
                                 </div>
                                 {/* Header Btn End */}
                             </div>
@@ -231,18 +266,39 @@ const Navbar = () => {
                                         <ul className="mobile-submenu">
                                             {item.children.map((child, j) => (
                                                 <li key={j} className="mobile-submenu-item">
-                                                    <a
-                                                        className="mobile-submenu-link"
-                                                        href={child.href}
-                                                        target={child.target || '_self'}
-                                                        rel={child.rel || ''}
-                                                        onClick={closeMenu}
-                                                    >
-                                                        {child.label}
-                                                        {child.target === '_blank' && (
-                                                            <span className="mobile-ext-icon">↗</span>
-                                                        )}
-                                                    </a>
+                                                    {child.href && child.href.startsWith('/') ? (
+                                                        <Link
+                                                            className="mobile-submenu-link"
+                                                            to={child.href}
+                                                            onClick={() => {
+                                                                closeMenu();
+                                                                if (child.href && child.href.includes('#')) {
+                                                                    const [path, hash] = child.href.split('#');
+                                                                    if (window.location.pathname === path) {
+                                                                        const el = document.getElementById(hash);
+                                                                        if (el) {
+                                                                            el.scrollIntoView({ behavior: 'smooth' });
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }}
+                                                        >
+                                                            {child.label}
+                                                        </Link>
+                                                    ) : (
+                                                        <a
+                                                            className="mobile-submenu-link"
+                                                            href={child.href}
+                                                            target={child.target || '_self'}
+                                                            rel={child.rel || ''}
+                                                            onClick={closeMenu}
+                                                        >
+                                                            {child.label}
+                                                            {child.target === '_blank' && (
+                                                                <span className="mobile-ext-icon">↗</span>
+                                                            )}
+                                                        </a>
+                                                    )}
                                                 </li>
                                             ))}
                                         </ul>
@@ -259,13 +315,23 @@ const Navbar = () => {
                                                                 <div className="mobile-mega-header">{link.header}</div>
                                                             )}
                                                             {link.label && link.href && (
-                                                                <a
-                                                                    className="mobile-submenu-link mobile-mega-link"
-                                                                    href={link.href}
-                                                                    onClick={closeMenu}
-                                                                >
-                                                                    {link.label}
-                                                                </a>
+                                                                link.href.startsWith('/') ? (
+                                                                    <Link
+                                                                        className="mobile-submenu-link mobile-mega-link"
+                                                                        to={link.href}
+                                                                        onClick={closeMenu}
+                                                                    >
+                                                                        {link.label}
+                                                                    </Link>
+                                                                ) : (
+                                                                    <a
+                                                                        className="mobile-submenu-link mobile-mega-link"
+                                                                        href={link.href}
+                                                                        onClick={closeMenu}
+                                                                    >
+                                                                        {link.label}
+                                                                    </a>
+                                                                )
                                                             )}
                                                         </React.Fragment>
                                                     ))}

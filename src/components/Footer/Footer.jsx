@@ -38,6 +38,7 @@ const Footer = () => {
                         <h3 className="footer-col-title">Quick Links</h3>
                         <ul className="footer-links-list">
                             <li><a href="/about">About Us</a></li>
+                            <li><a href="/careers">Careers</a></li>
                             <li><a href="/about">JK Maini Group</a></li>
                             <li><a href="/about">JK Maini Precision Technology Ltd. (JKMPTL)</a></li>
                             <li><a href="/about">JK Files And Engineering Ltd. (JK Superdrive)</a></li>

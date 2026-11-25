@@ -121,7 +121,7 @@ button, input, textarea, select {
 	align-items: center !important;
 	gap: 10px !important;
 	border: 1px solid #e2e8f0 !important;
-
+	background: #ffffff !important;
 	border-radius: 50px !important;
 	padding: 7px 20px !important;
 	font-family: var(--font-heading, 'Poppins', sans-serif) !important;
@@ -132,6 +132,12 @@ button, input, textarea, select {
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
 	line-height: 1 !important;
 	text-transform: none !important;
+}
+
+.tools-portfolio-badge,
+.aero-portfolio-badge {
+	background: transparent !important;
+	box-shadow: none !important;
 }
 
 /* Auto-generate red dot for .section-sub-title if no child dot element exists */
@@ -151,7 +157,9 @@ button, input, textarea, select {
 .our-industries-badge-dot,
 .tools-portfolio-badge-dot,
 .tools-about-badge-dot,
-.bv-badge-dot {
+.bv-badge-dot,
+.sg-pill-dot,
+.eep-pill-dot {
 	width: 8px !important;
 	height: 8px !important;
 	background: #e81c3d !important;
